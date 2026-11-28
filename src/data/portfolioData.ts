@@ -2,10 +2,10 @@ import { Skill, SkillGroup, Project, AwardItem, ExperienceItem, Certification, L
 import profileAvatarImg from '../assets/images/regenerated_image_1786096085071.jpg';
 import profileAvatarFallbackImg from '../assets/images/joanna_avatar_1785572098877.jpg';
 import projectPortfolioImg from '../assets/images/website_profile.png';
-import projectCaresImg from '../assets/images/cares_platform_preview_1793747514529.jpg';
 import caresPosterImg from '../assets/images/poster_cares.03.27.jpeg';
 import courseraCertImg from '../assets/images/sertifikatdata.png';
 import googleAiCertImg from '../assets/images/google_ai_cert.jpg';
+import beaquaSystemImg from '../assets/images/beaqua_system_preview.png';
 
 export const PROFILE_AVATAR = profileAvatarImg;
 export const PROFILE_AVATAR_FALLBACK = profileAvatarFallbackImg;
@@ -17,6 +17,7 @@ export const EDUCATION_DATA: EducationItem[] = [
     period: '2024 - Present',
     location: 'Bandung, Jawa Barat',
     status: 'In Progress',
+    highlight: 'Active in ASE Lab (Backend), HMTI Academic Division, & SEARCH Essay Division',
   },
   {
     institution: 'SMA Santa Maria Pekanbaru',
@@ -188,9 +189,7 @@ export const PROJECTS_DATA: Project[] = [
     githubUrl: 'https://github.com/michellejooo/Personal-Website',
     liveUrl: '#',
     proofPhotos: [
-      { url: projectPortfolioImg, caption: 'Website Portfolio — Halaman Profil & Header Joanna Tambunan' },
-      { url: '/images/personal_website_preview_1787275606212.jpg', caption: 'Website Portfolio — Showcase Proyek & Desain Retro Editorial' },
-      { url: '/images/portfolio_screenshot_1787274579243.jpg', caption: 'Website Portfolio — Tampilan Responsif & Proof of Skills' },
+      { url: projectPortfolioImg },
     ],
     features: [
       'Sticky glassmorphism navbar with smooth section scroll',
@@ -214,8 +213,7 @@ export const PROJECTS_DATA: Project[] = [
     image: caresPosterImg,
     posterImage: caresPosterImg,
     proofPhotos: [
-      { url: caresPosterImg, caption: 'Official Poster — CARES Campus Facility Management Platform' },
-      { url: projectCaresImg, caption: 'Platform Dashboard & Laporan Fasilitas Kampus Telkom University' },
+      { url: caresPosterImg },
     ],
     status: 'Active / Completed',
     githubUrl: 'https://github.com/Cares-Tel-U',
@@ -242,9 +240,9 @@ export const PROJECTS_DATA: Project[] = [
     category: 'Scientific Paper',
     image: '/assets/aistudio/image_8fff8bb1.png',
     proofPhotos: [
-      { url: '/assets/aistudio/image_8fff8bb1.png', caption: 'Dokumen Resmi Essay Ilmiah BeAqua System — Aprotech Fair 2026' },
-      { url: '/assets/aistudio/sertifikat_aprotechfair_ipb.png', caption: 'Sertifikat Penghargaan Top 15 Finalist Aprotech Fair IPB 2026' },
-      { url: '/src/assets/images/beaqua_system_preview_1788883584017.jpg', caption: 'Diagram Alur Bioteknologi & Digital Traceability BeAqua System' },
+      { url: '/assets/aistudio/image_8fff8bb1.png' },
+      { url: '/assets/aistudio/sertifikat_aprotechfair_ipb.png' },
+      { url: beaquaSystemImg },
     ],
     status: 'Top 15 Finalist',
     isScientificPaper: true,
@@ -264,6 +262,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     role: 'Liaison Officer',
     organization: 'Telkom University x Kaspersky',
     period: 'Oct 2026',
+    categoryBadge: 'HACKATHON',
+    iconName: 'Shield',
     responsibilities: [
       'Served as a Liaison Officer for HackNusa Hackathon, acting as a communication bridge between participants and the organizing committee',
       'Guided participants throughout the competition, communicated updates, schedules, and important information',
@@ -277,6 +277,13 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     role: 'Backend Development',
     organization: 'Advanced Software Engineer Lab',
     period: 'July 2026 - Now',
+    categoryBadge: 'SOFTWARE LAB',
+    iconName: 'Code2',
+    image: '/assets/aistudio/Screenshot_20261101_134205_Instagram_fb503b86.jpg',
+    images: [
+      '/assets/aistudio/Screenshot_20261101_134205_Instagram_fb503b86.jpg',
+      caresPosterImg,
+    ],
     responsibilities: [
       'Engineered backend RESTful API services and database models for laboratory projects (including the CARES Campus Facility Management Platform) using Node.js, Express, and PostgreSQL',
       'Researched backend software architecture standards, microservices design patterns, and database query optimization',
@@ -289,6 +296,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     role: 'Staff Ahli Divisi Akademik',
     organization: 'Himpunan Mahasiswa Teknologi Informasi',
     period: 'March 2026 - Present',
+    categoryBadge: 'ACADEMIC',
+    iconName: 'GraduationCap',
     responsibilities: [
       'Organized academic programs and peer tutoring workshops for IT students',
       'Coordinated educational activities to helping students through study group for exam preperations',
@@ -301,6 +310,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     role: 'Secretary and Treasurer',
     organization: 'Seminar Mahasiswa Teknologi Informasi',
     period: 'May 2026 - Present',
+    categoryBadge: 'ADMIN & FINANCE',
+    iconName: 'FileSpreadsheet',
     responsibilities: [
       'Managed formal documentation, meeting minutes, and event proposals',
       'Handled financial administration, budgeting, and sponsorship expenditure logs',
@@ -313,6 +324,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     role: 'Keyboard Player',
     organization: 'PMK Telkom University',
     period: 'May 2026 - Present',
+    categoryBadge: 'MUSIC TEAM',
+    iconName: 'Music',
     responsibilities: [
       'Worship keyboard player for weekly services and campus fellowship events',
       'Collaborated with music team members on song arrangements and sound checks',
@@ -325,6 +338,14 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     role: 'Member of Club Search : Essay Division',
     organization: 'SEARCH TELKOM UNIVERSITY',
     period: 'Dec 2025 - Present',
+    categoryBadge: 'SCIENTIFIC ESSAY',
+    iconName: 'BookOpen',
+    image: '/assets/aistudio/image_8fff8bb1.png',
+    images: [
+      '/assets/aistudio/image_8fff8bb1.png',
+      '/assets/aistudio/sertifikat_aprotechfair_ipb.png',
+      beaquaSystemImg,
+    ],
     responsibilities: [
       'Learn techniques for Scientific Paper and popular essay writing',
       'Conduct data research and problem validation for writing materials',
@@ -338,6 +359,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     role: 'Education Mentor',
     organization: 'BMMK Telkom University',
     period: 'Okt 2025 - Mei 2026',
+    categoryBadge: 'MENTORING',
+    iconName: 'Users',
     responsibilities: [
       'Guided, led, and connected mentees under the auspices of the BPA (Badan Penanggulangan Akademik)',
       'Mentored participants through academic adaptation, peer discussions, and collaborative activities',

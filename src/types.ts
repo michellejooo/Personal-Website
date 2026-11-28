@@ -69,6 +69,8 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   period: string;
+  categoryBadge?: string;
+  iconName?: string;
   description?: string;
   responsibilities: string[];
   skillsUsed: string[];
@@ -105,6 +107,7 @@ export interface EducationItem {
   period: string;
   location?: string;
   status?: string;
+  highlight?: string;
 }
 
 export interface HobbyItem {

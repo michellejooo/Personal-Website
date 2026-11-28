@@ -67,24 +67,24 @@ export const Navbar: React.FC = () => {
       id="main-navbar"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'py-2.5 backdrop-blur-md bg-[#E5C18F]/90 border-b border-[#D5B18C] shadow-xs'
+          ? 'py-2.5 backdrop-blur-lg bg-white/85 border-b border-slate-200/80 shadow-[0_4px_20px_-6px_rgba(15,23,42,0.07)]'
           : 'py-4 bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4">
-        {/* Brand Monogram: JMT (Joanna Michelle Tambunan) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sm:gap-8">
+        {/* Brand Monogram: JMT */}
         <a
           href="#profile"
           onClick={(e) => handleNavClick(e, '#profile')}
-          className="font-heading font-black text-base sm:text-lg text-[#850000] tracking-widest select-none hover:opacity-80 transition-opacity shrink-0 cursor-pointer px-1 py-1"
+          className="font-heading font-extrabold text-base sm:text-lg text-[#202124] tracking-tight select-none hover:text-[#4285F4] transition-colors shrink-0 cursor-pointer px-1 py-1 whitespace-nowrap"
           id="nav-brand-jmt"
           title={`JMT (Joanna Michelle Tambunan)${timeString ? ` • ${timeString} WIB` : ''}`}
         >
           JMT
         </a>
 
-        {/* Navigation Links - Soft Cream Pill Background with Burgundy Active State */}
-        <nav className="hidden md:flex items-center gap-1 bg-[#F3E4CC] p-1.5 rounded-full border border-[#D5B18C] shadow-xs">
+        {/* Centered Frosted Glass Navigation Links */}
+        <nav className="hidden md:flex items-center gap-1 glass-badge p-1.5 rounded-full">
           {NAV_ITEMS.map((item) => {
             const sectionId = item.href.substring(1);
             const isActive = activeSection === sectionId;
@@ -93,10 +93,10 @@ export const Navbar: React.FC = () => {
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-heading font-bold whitespace-nowrap transition-all duration-200 shrink-0 ${
+                className={`px-4 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-all duration-200 shrink-0 ${
                   isActive
-                    ? 'bg-[#850000] text-[#F3E4CC] shadow-xs'
-                    : 'text-[#63352C] hover:text-[#850000] hover:bg-[#E5C18F]/50'
+                    ? 'btn-satin-blue text-white'
+                    : 'text-[#5F6368] hover:text-[#202124] hover:bg-slate-100/80'
                 }`}
                 id={`nav-link-${sectionId}`}
               >
@@ -106,29 +106,29 @@ export const Navbar: React.FC = () => {
           })}
         </nav>
 
-        {/* Action Buttons */}
+        {/* Right Zone: Spacer on desktop for balanced centering + Mobile Menu Toggle */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Menu Toggle (Mobile) */}
+          <div className="hidden md:block w-8" aria-hidden="true" />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex p-2 rounded-full bg-[#F3E4CC] text-[#850000] hover:bg-[#ebd7bc] transition-colors border border-[#D5B18C] items-center justify-center min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] shrink-0 active:scale-95 shadow-xs cursor-pointer"
+            className="flex md:hidden p-2 rounded-full glass-badge text-[#202124] hover:text-[#4285F4] transition-colors items-center justify-center min-w-[40px] min-h-[40px] shrink-0 active:scale-95 cursor-pointer"
             aria-label="Toggle navigation menu"
             id="nav-menu-toggle"
           >
             {mobileMenuOpen ? (
-              <X className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
+              <X className="w-5 h-5 stroke-[2.2]" />
             ) : (
-              <Menu className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
+              <Menu className="w-5 h-5 stroke-[2.2]" />
             )}
           </button>
         </div>
       </div>
 
-      {/* Navigation Menu Overlay */}
+      {/* Mobile Navigation Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="absolute top-full left-0 right-0 bg-[#F3E4CC]/98 backdrop-blur-xl border-b border-[#D5B18C] shadow-xl px-4 sm:px-8 py-5 flex flex-col gap-2 transition-all">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-xl border-b border-slate-200/90 shadow-lg px-4 sm:px-8 py-4 flex flex-col gap-2 transition-all">
           <div className="max-w-7xl mx-auto w-full">
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 pb-1">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {NAV_ITEMS.map((item) => {
                 const sectionId = item.href.substring(1);
                 const isActive = activeSection === sectionId;
@@ -137,10 +137,10 @@ export const Navbar: React.FC = () => {
                     key={item.label}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className={`px-3 py-2.5 rounded-xl text-xs font-heading font-bold text-center transition-all ${
+                    className={`px-3 py-2.5 rounded-xl text-xs font-heading font-semibold text-center whitespace-nowrap transition-all ${
                       isActive
-                        ? 'bg-[#850000] text-[#F3E4CC] shadow-xs'
-                        : 'text-[#63352C] hover:bg-[#E5C18F] hover:text-[#850000]'
+                        ? 'btn-satin-blue text-white'
+                        : 'text-[#5F6368] bg-slate-50 hover:bg-slate-100 hover:text-[#202124] border border-slate-200/70'
                     }`}
                     id={`menu-overlay-nav-link-${sectionId}`}
                   >
