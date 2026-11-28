@@ -17,6 +17,9 @@ import {
   Linkedin,
   Wrench,
   Briefcase,
+  Compass,
+  Database,
+  FolderKanban,
 } from 'lucide-react';
 
 interface ProfileHeroProps {
@@ -112,7 +115,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Glass Greeting Badge, Headline, Bio & Actions */}
+          {/* Right Column: Glass Greeting Badge, What I'm Focusing On & Actions */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -133,21 +136,46 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
               </span>
             </div>
 
-            {/* Primary Headline: About me */}
-            <h1
-              className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-[#202124] tracking-tight leading-tight text-balance"
-              id="profile-name-title"
-            >
-              About me
-            </h1>
+            {/* Primary Headline: What I'm Focusing On */}
+            <div className="flex items-center gap-2.5">
+              <Compass className="w-6 h-6 sm:w-7 sm:h-7 text-[#4285F4] shrink-0" />
+              <h1
+                className="text-2xl sm:text-4xl font-heading font-extrabold text-[#202124] tracking-tight leading-tight text-balance"
+                id="profile-name-title"
+              >
+                What I&apos;m Focusing On
+              </h1>
+            </div>
 
-            {/* Bio Paragraph */}
-            <p className="mt-4 font-body text-sm sm:text-base text-[#475569] leading-relaxed text-justify sm:text-left">
-              Focusing on Data Analytics, with experience in data interpretation, data processing, and developing data-driven projects using Python and analytical tools. Skilled in exploring datasets, identifying patterns, generating insights, and supporting data-driven decision-making. Experienced in working on data analytics projects and applying problem-solving skills to deliver meaningful insights. Also equipped with foundational experience in Web Development through developing and implementing website projects.
-            </p>
+            {/* 2 Focus Pillars: Data Engineering & Project Management */}
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7" id="profile-focus-section">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <Database className="w-4 h-4 text-[#4285F4] shrink-0" />
+                  <h2 className="text-base sm:text-lg font-heading font-bold text-[#202124] leading-snug">
+                    Data Engineering
+                  </h2>
+                </div>
+                <p className="text-xs sm:text-sm font-body text-[#475569] leading-relaxed">
+                  Designing scalable data workflows and automated pipelines to transform large-scale, raw datasets into clean, analysis-ready big data. Leveraging Python, Pandas, Matplotlib, and SQL to build predictive models, uncover trends, and create clear analytical visualizations. Focused on turning high-volume data into accurate forecasts and meaningful, data-driven decisions.
+                </p>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <FolderKanban className="w-4 h-4 text-[#34A853] shrink-0" />
+                  <h2 className="text-base sm:text-lg font-heading font-bold text-[#202124] leading-snug">
+                    Project Management
+                  </h2>
+                </div>
+                <p className="text-xs sm:text-sm font-body text-[#475569] leading-relaxed">
+                  Coordinating cross-functional teams, defining clear roadmaps, and keeping project milestones on track from initial planning to final delivery. Experienced in balancing timelines, systematic documentation, and team communication across software laboratory projects and campus initiatives. Committed to structured execution and transparent collaboration to deliver impactful results on schedule.
+                </p>
+              </div>
+            </div>
 
             {/* Call To Action Buttons */}
-            <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3">
               <button
                 onClick={() => handleScroll('projects')}
                 className="btn-satin-blue px-6 py-3 rounded-xl text-white font-heading font-semibold text-xs sm:text-sm flex items-center gap-2 group cursor-pointer active:scale-[0.98] whitespace-nowrap"
@@ -269,7 +297,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.25 }}
-          className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 max-w-4xl mx-auto"
+          className="mt-8 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 max-w-4xl mx-auto"
         >
           {/* Skills & Tech Count - Google Blue */}
           <div className="card-satin p-4 sm:p-5 rounded-2xl border border-slate-200/85 flex items-center gap-3.5 hover:border-[#4285F4]/45 hover:-translate-y-0.5">
