@@ -261,6 +261,17 @@ export const PROJECTS_DATA: Project[] = [
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
+    id: 'exp-practicum-cn',
+    role: 'Practicum Assistant - Computer Network',
+    organization: 'Telkom University',
+    period: '2027',
+    categoryBadge: 'TEACHING ASSISTANT',
+    iconName: 'Network',
+    description:
+      'Served as a Teaching Assistant for two Computer Networks practical classes, assisting and mentoring students throughout laboratory sessions and their semester-long group project (Tubes). Guided students in understanding and implementing computer networking concepts, including switching, routing, Linux, Mininet, and Network Planning. Also assisted students in analyzing network traffic, TCP ports, and network protocols using Wireshark, as well as troubleshooting network configurations and connectivity issues. Facilitated discussions and provided technical guidance to help students strengthen their practical networking skills, including communication in English.',
+    skillsUsed: ['Computer Networks', 'Linux', 'Mininet', 'Wireshark', 'Routing & Switching', 'Network Planning', 'English'],
+  },
+  {
     id: 'exp-lo-kaspersky',
     role: 'Liaison Officer',
     organization: 'Telkom University x Kaspersky',
