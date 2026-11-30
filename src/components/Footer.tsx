@@ -1,7 +1,7 @@
 import React from 'react';
 import { NAV_ITEMS } from './Navbar';
 import { PROFILE_DATA } from '../data/portfolioData';
-import { ArrowUp, Linkedin, Github, Instagram } from 'lucide-react';
+import { ArrowUp, Linkedin, Github, Instagram, FileText } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -30,8 +30,19 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Back to Top */}
-          <div className="shrink-0">
+          {/* CV & Back to Top */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <a
+              href={PROFILE_DATA.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-satin py-2.5 px-4 rounded-xl bg-white hover:border-[#4285F4]/45 text-[#202124] hover:text-[#4285F4] text-xs font-heading font-semibold transition-all flex items-center justify-center gap-1.5 border border-slate-200/90 cursor-pointer whitespace-nowrap"
+              id="footer-cv-link"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#4285F4]" />
+              <span>CV</span>
+            </a>
+
             <button
               onClick={scrollToTop}
               className="card-satin py-2.5 px-5 rounded-xl bg-white hover:border-[#4285F4]/45 text-[#202124] hover:text-[#4285F4] text-xs font-heading font-semibold transition-all flex items-center justify-center gap-2 group border border-slate-200/90 cursor-pointer whitespace-nowrap"

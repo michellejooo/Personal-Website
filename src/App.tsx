@@ -41,17 +41,20 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-google-canvas text-[#202124] transition-colors duration-300 selection:bg-[#4285F4] selection:text-white relative isolate">
-      {/* Luminous Glossy Google 4-Color Ambient Mesh & Satin Light Sheen Layer */}
-      <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#F8FAFC] text-[#202124] transition-colors duration-300 selection:bg-[#4285F4] selection:text-white relative isolate">
+      {/* Luminous Glossy Google 4-Color Ambient Mesh & Satin Light Sheen Layer (GPU-composited for smooth mobile scroll) */}
+      <div
+        className="fixed inset-0 -z-10 pointer-events-none overflow-hidden bg-google-canvas transform-gpu"
+        aria-hidden="true"
+      >
         {/* Top-left Google Blue luminous orb */}
-        <div className="absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-[#4285F4]/18 blur-3xl" />
+        <div className="absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-[#4285F4]/18 blur-3xl hidden sm:block" />
         {/* Top-right Google Red luminous orb */}
-        <div className="absolute -top-20 -right-20 w-[380px] h-[380px] rounded-full bg-[#EA4335]/14 blur-3xl" />
+        <div className="absolute -top-20 -right-20 w-[380px] h-[380px] rounded-full bg-[#EA4335]/14 blur-3xl hidden sm:block" />
         {/* Mid-left Google Yellow luminous orb */}
-        <div className="absolute top-[38%] -left-28 w-[360px] h-[360px] rounded-full bg-[#FBBC04]/16 blur-3xl" />
+        <div className="absolute top-[38%] -left-28 w-[360px] h-[360px] rounded-full bg-[#FBBC04]/16 blur-3xl hidden sm:block" />
         {/* Bottom-right Google Green luminous orb */}
-        <div className="absolute -bottom-24 -right-24 w-[440px] h-[440px] rounded-full bg-[#34A853]/16 blur-3xl" />
+        <div className="absolute -bottom-24 -right-24 w-[440px] h-[440px] rounded-full bg-[#34A853]/16 blur-3xl hidden sm:block" />
         {/* Subtle center-top glossy satin light highlight */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[85%] max-w-5xl h-64 bg-gradient-to-b from-white/75 via-white/30 to-transparent blur-2xl" />
       </div>
@@ -68,7 +71,7 @@ export default function App() {
       <Navbar />
 
       {/* Main Page Sections */}
-      <main className="w-full max-w-full overflow-x-hidden">
+      <main className="w-full max-w-full overflow-x-clip">
         {/* Profile (Hero replacement) */}
         <ProfileHero />
 

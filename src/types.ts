@@ -72,7 +72,7 @@ export interface ExperienceItem {
   categoryBadge?: string;
   iconName?: string;
   description?: string;
-  responsibilities: string[];
+  responsibilities?: string[];
   skillsUsed: string[];
   image?: string;
   images?: string[];

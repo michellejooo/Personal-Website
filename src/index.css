@@ -46,7 +46,6 @@
     radial-gradient(at 15% 68%, rgba(251, 188, 4, 0.15) 0px, transparent 50%),
     radial-gradient(at 88% 76%, rgba(52, 168, 83, 0.15) 0px, transparent 50%),
     radial-gradient(at 52% 42%, rgba(66, 133, 244, 0.08) 0px, transparent 55%);
-  background-attachment: fixed;
 }
 
 /* Subtle satin sheen on primary Google Blue buttons */
@@ -149,6 +148,24 @@
   transform: translateX(280%) skewX(-18deg);
 }
 
+@media (hover: none), (max-width: 768px) {
+  .card-satin {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .card-satin::after {
+    display: none;
+  }
+
+  .glass-badge {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card-satin::after {
     display: none;
@@ -159,15 +176,36 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   touch-action: manipulation;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
+  background-color: #F8FAFC;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   min-width: 100%;
   -webkit-tap-highlight-color: transparent;
+  background-color: #F8FAFC;
+}
+
+/* Custom Google Yellow Star Cursor */
+@media (pointer: fine) {
+  html,
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M13 1.8l3.2 6.7 7.4 1-5.4 5.2 1.3 7.3L13 18.5 6.5 22l1.3-7.3L2.4 9.5l7.4-1z' fill='%23FBBC04' stroke='%23B45309' stroke-width='1.35' stroke-linejoin='round'/%3E%3Cpath d='M13 4.2l1.9 4.2 4.5.6-3.3 3.1.8 4.4-3.9-2.1' fill='%23FEF08A' opacity='0.55'/%3E%3C/svg%3E") 13 2, auto;
+  }
+
+  a,
+  button,
+  [role='button'],
+  input[type='button'],
+  input[type='submit'],
+  select,
+  summary,
+  .cursor-pointer {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 1.6l3.5 7.2 7.9 1.1-5.8 5.6 1.4 7.8L14 19.6l-7 3.7 1.4-7.8-5.8-5.6 7.9-1.1z' fill='%23FACC15' stroke='%2392400E' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='12.5' r='2.3' fill='%23FFFFFF' opacity='0.75'/%3E%3C/svg%3E") 14 2, pointer !important;
+  }
 }
 
 /* Custom subtle scrollbar */

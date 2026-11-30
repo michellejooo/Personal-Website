@@ -85,7 +85,7 @@ export const ProjectsSection: React.FC = () => {
         <motion.div
           layout
           className={`mt-7 sm:mt-10 grid gap-5 sm:gap-7 ${
-            filteredProjects.length <= 2
+            filteredProjects.length <= 2 || filteredProjects.length === 4
               ? 'grid-cols-1 md:grid-cols-2 max-w-5xl mx-auto'
               : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
           }`}

@@ -115,7 +115,7 @@ export const SkillsSection: React.FC = () => {
         </div>
 
         {/* Grouped Skills Cards Grid */}
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 max-w-5xl mx-auto gap-4 sm:gap-6 items-stretch">
           {SKILL_GROUPS_DATA.map((group, groupIdx) => {
             const GroupIcon = ICON_MAP[group.iconName] || Boxes;
             const accent = GROUP_ACCENTS[groupIdx % GROUP_ACCENTS.length];

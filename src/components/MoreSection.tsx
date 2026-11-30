@@ -237,7 +237,7 @@ export const MoreSection: React.FC = () => {
               </div>
 
               {/* Square Spotify Embed Frame */}
-              <div className="w-full aspect-square rounded-2xl overflow-hidden bg-slate-900 shadow-lg border border-slate-200/90 relative flex items-center justify-center">
+              <div className="w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 shadow-lg border border-slate-200/90 relative flex items-center justify-center">
                 <iframe
                   data-testid="embed-iframe"
                   style={{

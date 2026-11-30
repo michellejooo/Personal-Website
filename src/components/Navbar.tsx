@@ -67,7 +67,7 @@ export const Navbar: React.FC = () => {
       id="main-navbar"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'py-2.5 backdrop-blur-lg bg-white/85 border-b border-slate-200/80 shadow-[0_4px_20px_-6px_rgba(15,23,42,0.07)]'
+          ? 'py-2.5 bg-white/95 sm:bg-white/85 sm:backdrop-blur-lg border-b border-slate-200/80 shadow-[0_4px_20px_-6px_rgba(15,23,42,0.07)]'
           : 'py-4 bg-transparent'
       }`}
     >

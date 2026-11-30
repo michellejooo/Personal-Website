@@ -46,7 +46,7 @@ export const PROFILE_DATA = {
     github: 'https://github.com/michellejooo',
     instagram: 'https://instagram.com/joannamt_',
   },
-  cvUrl: 'https://drive.google.com/drive/folders/1example?usp=sharing',
+  cvUrl: '/assets/aistudio/CV_Joanna_Michelle_Tambunan_103032400042_ab5de04e.pdf',
   spotifyEmbedUrl:
     'https://open.spotify.com/embed/playlist/30WSpzKASlT69XakEIBCo9?utm_source=generator&si=db09c08e926543dc',
   closingQuote: 'Building technology with purpose, learning without limits.',
@@ -122,24 +122,6 @@ export const SKILL_GROUPS_DATA: SkillGroup[] = [
     ],
   },
   {
-    id: 'programming-languages',
-    title: 'Programming Languages',
-    subtitle: 'Core programming languages powering backend services, algorithms & data systems',
-    badge: 'Languages',
-    iconName: 'Terminal',
-    subGroups: [
-      {
-        label: 'Core Languages',
-        skills: [
-          { name: 'Python', iconName: 'Terminal', description: 'General-purpose programming, data analytics, AI & automation' },
-          { name: 'Go', iconName: 'Cpu', description: 'High-performance backend systems, concurrency & robust tooling', highlight: true },
-          { name: 'TypeScript', iconName: 'Code', description: 'Static typing for modern web and backend server architectures', highlight: true },
-          { name: 'SQL', iconName: 'Database', description: 'Relational database query language and schema operations' },
-        ],
-      },
-    ],
-  },
-  {
     id: 'others-softskills',
     title: 'Others & Soft Skills',
     subtitle: 'Interpersonal leadership, academic research, formal writing & creative abilities',
@@ -175,6 +157,27 @@ export const SKILL_GROUPS_DATA: SkillGroup[] = [
 ];
 
 export const PROJECTS_DATA: Project[] = [
+  {
+    id: 'event-kita',
+    title: 'EVENT.KITA – Campus Event Discovery & Management',
+    description:
+      'Developed EVENT.KITA, an event management web application designed to simplify event discovery, registration, and management. The platform provides features such as event exploration, category filtering, event details, participant registration, calendar integration, and organizer dashboards. This project enhanced my experience in web development, system design, and building user-oriented digital solutions.',
+    longDescription:
+      'Developed EVENT.KITA, an event management web application designed to simplify event discovery, registration, and management. The platform provides features such as event exploration, category filtering, event details, participant registration, calendar integration, and organizer dashboards. This project enhanced my experience in web development, system design, and building user-oriented digital solutions.',
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'System Design', 'UI/UX'],
+    category: 'Web Development',
+    image: '/assets/aistudio/image_4051e291.png',
+    status: 'Completed',
+    githubUrl: 'https://github.com/michellejooo/EVENTKITA',
+    liveUrl: '#',
+    proofPhotos: [
+      { url: '/assets/aistudio/image_4051e291.png' },
+    ],
+    features: [
+      'Event exploration with category filtering, quota tracking, and detailed views',
+      'Participant registration, calendar integration, and organizer dashboards',
+    ],
+  },
   {
     id: 'portfolio',
     title: 'Personal Portfolio Website',
@@ -264,12 +267,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     period: 'Oct 2026',
     categoryBadge: 'HACKATHON',
     iconName: 'Shield',
-    responsibilities: [
-      'Served as a Liaison Officer for HackNusa Hackathon, acting as a communication bridge between participants and the organizing committee',
-      'Guided participants throughout the competition, communicated updates, schedules, and important information',
-      'Responded to inquiries, coordinated participant needs, and assisted in resolving issues to ensure a smooth and organized hackathon experience',
-      'Collaborated with Telkom University and Kaspersky committees to ensure seamless event coordination',
-    ],
+    description:
+      'Served as a Liaison Officer for the HackNusa Hackathon, bridging communication between participants and the organizing committees from Telkom University and Kaspersky. Guided teams throughout the competition by sharing schedule updates, handling inquiries, and resolving on-site needs to ensure a smooth event experience.',
     skillsUsed: ['Liaison Officer', 'Event Coordination', 'Communication', 'Problem Solving', 'Hackathon'],
   },
   {
@@ -284,11 +283,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       '/assets/aistudio/Screenshot_20261101_134205_Instagram_fb503b86.jpg',
       caresPosterImg,
     ],
-    responsibilities: [
-      'Engineered backend RESTful API services and database models for laboratory projects (including the CARES Campus Facility Management Platform) using Node.js, Express, and PostgreSQL',
-      'Researched backend software architecture standards, microservices design patterns, and database query optimization',
-      'Collaborated with lab members on API testing, documentation, and code reviews in an agile research environment',
-    ],
+    description:
+      'Engineered backend RESTful API services and database models for laboratory projects, including the CARES Campus Facility Management Platform, using Node.js, Express, and PostgreSQL. Researched backend architecture standards and collaborated closely with lab members on API testing, technical documentation, and code reviews.',
     skillsUsed: ['Backend Development', 'Node.js', 'Express.js', 'PostgreSQL', 'REST API', 'Software Lab'],
   },
   {
@@ -298,11 +294,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     period: 'March 2026 - Present',
     categoryBadge: 'ACADEMIC',
     iconName: 'GraduationCap',
-    responsibilities: [
-      'Organized academic programs and peer tutoring workshops for IT students',
-      'Coordinated educational activities to helping students through study group for exam preperations',
-      'Assisted internal administration, schedule tracking, and academic documentation',
-    ],
+    description:
+      'Organized academic support programs, peer tutoring workshops, and collaborative study groups to help Information Technology students prepare for exams. Also supported internal division administration, schedule coordination, and academic documentation.',
     skillsUsed: ['Leadership', 'Event Coordination', 'Academic Planning', 'Documentation'],
   },
   {
@@ -312,11 +305,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     period: 'May 2026 - Present',
     categoryBadge: 'ADMIN & FINANCE',
     iconName: 'FileSpreadsheet',
-    responsibilities: [
-      'Managed formal documentation, meeting minutes, and event proposals',
-      'Handled financial administration, budgeting, and sponsorship expenditure logs',
-      'Coordinated inter-committee communications to ensure seamless seminar execution',
-    ],
+    description:
+      'Managed formal documentation, meeting minutes, and event proposals while overseeing financial administration, budgeting, and sponsorship expenditure logs. Coordinated across committee divisions to keep seminar planning and execution organized.',
     skillsUsed: ['Financial Administration', 'Budgeting', 'Public Speaking', 'Systematic Records'],
   },
   {
@@ -326,11 +316,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     period: 'May 2026 - Present',
     categoryBadge: 'MUSIC TEAM',
     iconName: 'Music',
-    responsibilities: [
-      'Worship keyboard player for weekly services and campus fellowship events',
-      'Collaborated with music team members on song arrangements and sound checks',
-      'Prepared stage technical setups and musical flow for university gatherings',
-    ],
+    description:
+      'Served as a worship keyboardist for weekly campus services and university fellowship gatherings. Collaborated with the music team on song arrangements, sound checks, and stage technical setups to deliver cohesive live performances.',
     skillsUsed: ['Musical Performance', 'Team Collaboration', 'Preparation & Punctuality'],
   },
   {
@@ -346,12 +333,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       '/assets/aistudio/sertifikat_aprotechfair_ipb.png',
       beaquaSystemImg,
     ],
-    responsibilities: [
-      'Learn techniques for Scientific Paper and popular essay writing',
-      'Conduct data research and problem validation for writing materials',
-      'Dissect the structure of winning essays from national/international competitions',
-      'Simulate idea presentations to prepare for jury Q&A sessions',
-    ],
+    description:
+      'Trained in scientific paper and competitive essay writing through data research, problem validation, and structural analysis of winning national essays. Regularly practiced idea pitching and jury Q&A simulations to sharpen analytical and presentation skills.',
     skillsUsed: ['Scientific Writing', 'Essay Writing', 'Research', 'Problem Validation', 'Critical Thinking', 'Presentation'],
   },
   {
@@ -361,11 +344,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     period: 'Okt 2025 - Mei 2026',
     categoryBadge: 'MENTORING',
     iconName: 'Users',
-    responsibilities: [
-      'Guided, led, and connected mentees under the auspices of the BPA (Badan Penanggulangan Akademik)',
-      'Mentored participants through academic adaptation, peer discussions, and collaborative activities',
-      'Facilitated constructive guidance and ongoing support throughout the mentoring program',
-    ],
+    description:
+      'Guided and mentored new students under BPA (Badan Penanggulangan Akademik) to support their academic adaptation and peer discussions. Facilitated collaborative learning sessions and provided ongoing academic guidance throughout the program.',
     skillsUsed: ['Mentoring', 'Leadership', 'Academic Guidance', 'Communication', 'Teamwork'],
   },
 ];

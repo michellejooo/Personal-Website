@@ -1,63 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
   PROFILE_AVATAR,
   PROFILE_AVATAR_FALLBACK,
-  SKILLS_DATA,
-  PROJECTS_DATA,
-  EXPERIENCE_DATA,
-  CERTIFICATIONS_DATA,
   EDUCATION_DATA,
 } from '../data/portfolioData';
 import {
-  FolderGit2,
-  Award,
   GraduationCap,
   ArrowRight,
   Linkedin,
-  Wrench,
-  Briefcase,
   Compass,
   Database,
   FolderKanban,
+  FileText,
 } from 'lucide-react';
+import { CvModal } from './CvModal';
 
 interface ProfileHeroProps {
   onOpenResume?: () => void;
 }
 
-const AnimatedCounter: React.FC<{ target: number; duration?: number }> = ({
-  target,
-  duration = 1200,
-}) => {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let startTimestamp: number | null = null;
-    let frameId: number;
-
-    const step = (timestamp: number) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      const easeProgress = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(easeProgress * target));
-
-      if (progress < 1) {
-        frameId = requestAnimationFrame(step);
-      } else {
-        setCount(target);
-      }
-    };
-
-    frameId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frameId);
-  }, [target, duration]);
-
-  return <span>{count}</span>;
-};
-
 export const ProfileHero: React.FC<ProfileHeroProps> = () => {
   const [avatarSrc, setAvatarSrc] = useState(PROFILE_AVATAR);
+  const [isCvModalOpen, setIsCvModalOpen] = useState(false);
 
   const handleScroll = (id: string) => {
     const element = document.getElementById(id);
@@ -67,11 +32,11 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
   };
 
   return (
-    <section id="profile" className="pt-24 sm:pt-28 lg:pt-36 pb-14 lg:pb-20 relative overflow-hidden">
-      {/* Subtle Google 4-color ambient light washes */}
-      <div className="absolute top-16 left-1/4 w-96 h-96 bg-[#4285F4]/7 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-28 right-12 w-72 h-72 bg-[#FBBC04]/8 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute bottom-8 left-12 w-64 h-64 bg-[#34A853]/6 rounded-full blur-3xl pointer-events-none -z-10" />
+    <section id="profile" className="pt-24 sm:pt-28 lg:pt-36 pb-14 lg:pb-20 relative overflow-x-clip">
+      {/* Subtle Google 4-color ambient light washes (desktop only to prevent mobile GPU tile glitch) */}
+      <div className="hidden sm:block absolute top-16 left-1/4 w-96 h-96 bg-[#4285F4]/7 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="hidden sm:block absolute top-28 right-12 w-72 h-72 bg-[#FBBC04]/8 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="hidden sm:block absolute bottom-8 left-12 w-64 h-64 bg-[#34A853]/6 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -136,19 +101,25 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
               </span>
             </div>
 
-            {/* Primary Headline: What I'm Focusing On */}
-            <div className="flex items-center gap-2.5">
-              <Compass className="w-6 h-6 sm:w-7 sm:h-7 text-[#4285F4] shrink-0" />
-              <h1
-                className="text-2xl sm:text-4xl font-heading font-extrabold text-[#202124] tracking-tight leading-tight text-balance"
-                id="profile-name-title"
-              >
+            {/* Primary Bold Role & University Headline */}
+            <h1
+              className="text-2xl sm:text-3xl md:text-[2.25rem] font-heading font-extrabold text-[#202124] tracking-tight leading-[1.18] text-balance"
+              id="profile-name-title"
+            >
+              Information Technology Student{' '}
+              <span className="text-[#4285F4]">@ Telkom University</span>
+            </h1>
+
+            {/* Focus Section Subheading */}
+            <div className="mt-5 pt-4 border-t border-slate-200/75 flex items-center gap-2">
+              <Compass className="w-5 h-5 text-[#4285F4] shrink-0" />
+              <h2 className="text-lg sm:text-xl font-heading font-bold text-[#202124] tracking-tight">
                 What I&apos;m Focusing On
-              </h1>
+              </h2>
             </div>
 
             {/* 2 Focus Pillars: Data Engineering & Project Management */}
-            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7" id="profile-focus-section">
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7" id="profile-focus-section">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
                   <Database className="w-4 h-4 text-[#4285F4] shrink-0" />
@@ -183,6 +154,16 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
               >
                 <span>View Projects</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsCvModalOpen(true)}
+                className="card-satin px-5 py-3 rounded-xl border border-slate-200/90 hover:border-[#4285F4]/45 text-[#202124] hover:text-[#4285F4] font-heading font-semibold text-xs sm:text-sm flex items-center gap-2 cursor-pointer active:scale-[0.98] whitespace-nowrap"
+                id="profile-cta-cv"
+              >
+                <FileText className="w-4 h-4 text-[#4285F4]" />
+                <span>View CV</span>
               </button>
 
               <a
@@ -291,75 +272,13 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
             ))}
           </div>
         </motion.div>
-
-        {/* Quick Statistics Cards (Google 4-Color Accent Spectrum) */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.25 }}
-          className="mt-8 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 max-w-4xl mx-auto"
-        >
-          {/* Skills & Tech Count - Google Blue */}
-          <div className="card-satin p-4 sm:p-5 rounded-2xl border border-slate-200/85 flex items-center gap-3.5 hover:border-[#4285F4]/45 hover:-translate-y-0.5">
-            <div className="w-11 h-11 rounded-xl bg-[#4285F4]/10 text-[#4285F4] flex items-center justify-center shrink-0 border border-[#4285F4]/20">
-              <Wrench className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xl sm:text-2xl font-heading font-bold text-[#202124] tabular-nums">
-                <AnimatedCounter target={SKILLS_DATA.length} />
-              </p>
-              <p className="text-[11px] sm:text-xs font-body text-[#5F6368]">
-                Skills &amp; Tech
-              </p>
-            </div>
-          </div>
-
-          {/* Featured Projects Count - Google Red */}
-          <div className="card-satin p-4 sm:p-5 rounded-2xl border border-slate-200/85 flex items-center gap-3.5 hover:border-[#EA4335]/45 hover:-translate-y-0.5">
-            <div className="w-11 h-11 rounded-xl bg-[#EA4335]/10 text-[#EA4335] flex items-center justify-center shrink-0 border border-[#EA4335]/20">
-              <FolderGit2 className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xl sm:text-2xl font-heading font-bold text-[#202124] tabular-nums">
-                <AnimatedCounter target={PROJECTS_DATA.length} />
-              </p>
-              <p className="text-[11px] sm:text-xs font-body text-[#5F6368]">
-                Featured Projects
-              </p>
-            </div>
-          </div>
-
-          {/* Experiences Count - Google Yellow/Amber */}
-          <div className="card-satin p-4 sm:p-5 rounded-2xl border border-slate-200/85 flex items-center gap-3.5 hover:border-[#FBBC04]/60 hover:-translate-y-0.5">
-            <div className="w-11 h-11 rounded-xl bg-[#FBBC04]/15 text-[#B06000] flex items-center justify-center shrink-0 border border-[#FBBC04]/30">
-              <Briefcase className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xl sm:text-2xl font-heading font-bold text-[#202124] tabular-nums">
-                <AnimatedCounter target={EXPERIENCE_DATA.length} />
-              </p>
-              <p className="text-[11px] sm:text-xs font-body text-[#5F6368]">
-                Experiences
-              </p>
-            </div>
-          </div>
-
-          {/* Certifications Count - Google Green */}
-          <div className="card-satin p-4 sm:p-5 rounded-2xl border border-slate-200/85 flex items-center gap-3.5 hover:border-[#34A853]/45 hover:-translate-y-0.5">
-            <div className="w-11 h-11 rounded-xl bg-[#34A853]/10 text-[#34A853] flex items-center justify-center shrink-0 border border-[#34A853]/20">
-              <Award className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xl sm:text-2xl font-heading font-bold text-[#202124] tabular-nums">
-                <AnimatedCounter target={CERTIFICATIONS_DATA.length} />
-              </p>
-              <p className="text-[11px] sm:text-xs font-body text-[#5F6368]">
-                Certifications
-              </p>
-            </div>
-          </div>
-        </motion.div>
       </div>
+
+      {/* CV Preview & Download Modal */}
+      <CvModal
+        isOpen={isCvModalOpen}
+        onClose={() => setIsCvModalOpen(false)}
+      />
     </section>
   );
 };

@@ -5,7 +5,6 @@ import { ExperienceItem } from '../types';
 import {
   Building2,
   Calendar,
-  CheckCircle2,
   Images,
 } from 'lucide-react';
 import { ExperiencePhotoModal } from './ExperiencePhotoModal';
@@ -159,28 +158,11 @@ export const ExperienceSection: React.FC = () => {
                       </span>
                     </div>
 
-                    {/* Optional Description */}
+                    {/* Concise Clear Paragraph Description */}
                     {item.description && (
-                      <p className="mt-3 text-xs sm:text-sm font-body text-[#475569] leading-relaxed">
+                      <p className="mt-3.5 text-xs sm:text-sm font-body text-[#475569] leading-relaxed">
                         {item.description}
                       </p>
-                    )}
-
-                    {/* Responsibilities List with Checkmark Icons matching Timeline Node Color */}
-                    {item.responsibilities && item.responsibilities.length > 0 && (
-                      <ul className="mt-3.5 space-y-2">
-                        {item.responsibilities.map((resp, rIdx) => (
-                          <li
-                            key={rIdx}
-                            className="flex items-start gap-2.5 text-xs sm:text-sm font-body text-[#475569] leading-relaxed"
-                          >
-                            <CheckCircle2
-                              className={`w-4 h-4 shrink-0 mt-0.5 ${theme.checkText}`}
-                            />
-                            <span>{resp}</span>
-                          </li>
-                        ))}
-                      </ul>
                     )}
 
                     {/* Bottom Row: Soft Pastel Skill Chips (Left) + Clickable Photo Thumbnails (Right) */}
