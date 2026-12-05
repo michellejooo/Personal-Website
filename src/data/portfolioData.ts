@@ -261,21 +261,10 @@ export const PROJECTS_DATA: Project[] = [
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
-    id: 'exp-lo-kaspersky',
-    role: 'Liaison Officer',
-    organization: 'Telkom University x Kaspersky',
-    period: 'Oct 2026',
-    categoryBadge: 'HACKATHON',
-    iconName: 'Shield',
-    description:
-      'Served as a Liaison Officer for the HackNusa Hackathon, bridging communication between participants and the organizing committees from Telkom University and Kaspersky. Guided teams throughout the competition by sharing schedule updates, handling inquiries, and resolving on-site needs to ensure a smooth event experience.',
-    skillsUsed: ['Liaison Officer', 'Event Coordination', 'Communication', 'Problem Solving', 'Hackathon'],
-  },
-  {
     id: 'exp-0',
-    role: 'Backend Development',
+    role: 'Back-End Development Intern',
     organization: 'Advanced Software Engineer Lab',
-    period: 'July 2026 - Now',
+    period: 'July 2026 - Present',
     categoryBadge: 'SOFTWARE LAB',
     iconName: 'Code2',
     image: '/assets/aistudio/Screenshot_20261101_134205_Instagram_fb503b86.jpg',
@@ -288,6 +277,34 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     skillsUsed: ['Backend Development', 'Node.js', 'Express.js', 'PostgreSQL', 'REST API', 'Software Lab'],
   },
   {
+    id: 'exp-4',
+    role: 'Member of Club Search : Essay Division',
+    organization: 'SEARCH TELKOM UNIVERSITY',
+    period: 'Dec 2025 - Present',
+    categoryBadge: 'SCIENTIFIC ESSAY',
+    iconName: 'BookOpen',
+    image: '/assets/aistudio/image_8fff8bb1.png',
+    images: [
+      '/assets/aistudio/image_8fff8bb1.png',
+      '/assets/aistudio/sertifikat_aprotechfair_ipb.png',
+      beaquaSystemImg,
+    ],
+    description:
+      'Trained in scientific paper and competitive essay writing through data research, problem validation, and structural analysis of winning national essays. Regularly practiced idea pitching and jury Q&A simulations to sharpen analytical and presentation skills.',
+    skillsUsed: ['Scientific Writing', 'Essay Writing', 'Research', 'Problem Validation', 'Critical Thinking', 'Presentation'],
+  },
+  {
+    id: 'exp-chevalier',
+    role: 'Project Management Member',
+    organization: 'Chevalier Lab',
+    period: 'Present',
+    categoryBadge: 'PROJECT MANAGEMENT',
+    iconName: 'FolderKanban',
+    description:
+      'Coordinating project timelines, task delegation, and milestone tracking within Chevalier Lab to keep collaborative software initiatives running smoothly. Supporting sprint planning, structured documentation, and clear cross-team communication to deliver projects on schedule.',
+    skillsUsed: ['Project Management', 'Sprint Planning', 'Team Coordination', 'Roadmaps', 'Documentation'],
+  },
+  {
     id: 'exp-1',
     role: 'Staff Ahli Divisi Akademik',
     organization: 'Himpunan Mahasiswa Teknologi Informasi',
@@ -297,6 +314,17 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     description:
       'Organized academic support programs, peer tutoring workshops, and collaborative study groups to help Information Technology students prepare for exams. Also supported internal division administration, schedule coordination, and academic documentation.',
     skillsUsed: ['Leadership', 'Event Coordination', 'Academic Planning', 'Documentation'],
+  },
+  {
+    id: 'exp-lo-kaspersky',
+    role: 'Liaison Officer',
+    organization: 'Telkom University x Kaspersky',
+    period: 'Oct 2026',
+    categoryBadge: 'HACKATHON',
+    iconName: 'Shield',
+    description:
+      'Served as a Liaison Officer for the HackNusa Hackathon, bridging communication between participants and the organizing committees from Telkom University and Kaspersky. Guided teams throughout the competition by sharing schedule updates, handling inquiries, and resolving on-site needs to ensure a smooth event experience.',
+    skillsUsed: ['Liaison Officer', 'Event Coordination', 'Communication', 'Problem Solving', 'Hackathon'],
   },
   {
     id: 'exp-2',
@@ -319,23 +347,6 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     description:
       'Served as a worship keyboardist for weekly campus services and university fellowship gatherings. Collaborated with the music team on song arrangements, sound checks, and stage technical setups to deliver cohesive live performances.',
     skillsUsed: ['Musical Performance', 'Team Collaboration', 'Preparation & Punctuality'],
-  },
-  {
-    id: 'exp-4',
-    role: 'Member of Club Search : Essay Division',
-    organization: 'SEARCH TELKOM UNIVERSITY',
-    period: 'Dec 2025 - Present',
-    categoryBadge: 'SCIENTIFIC ESSAY',
-    iconName: 'BookOpen',
-    image: '/assets/aistudio/image_8fff8bb1.png',
-    images: [
-      '/assets/aistudio/image_8fff8bb1.png',
-      '/assets/aistudio/sertifikat_aprotechfair_ipb.png',
-      beaquaSystemImg,
-    ],
-    description:
-      'Trained in scientific paper and competitive essay writing through data research, problem validation, and structural analysis of winning national essays. Regularly practiced idea pitching and jury Q&A simulations to sharpen analytical and presentation skills.',
-    skillsUsed: ['Scientific Writing', 'Essay Writing', 'Research', 'Problem Validation', 'Critical Thinking', 'Presentation'],
   },
   {
     id: 'exp-5',

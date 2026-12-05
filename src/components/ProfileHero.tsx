@@ -110,11 +110,28 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
               <span className="text-[#4285F4]">@ Telkom University</span>
             </h1>
 
+            {/* Currently Roles */}
+            <div className="mt-4 space-y-1.5" id="profile-currently-section">
+              <p className="text-xs sm:text-sm font-heading font-bold text-[#202124] tracking-tight">
+                Currently :
+              </p>
+              <ul className="space-y-1 text-xs sm:text-sm font-body text-[#475569]">
+                <li className="flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4285F4] mt-1.5 shrink-0" />
+                  <span>Back-End Development Intern, Advanced Software Engineer Lab</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#34A853] mt-1.5 shrink-0" />
+                  <span>Project Management Member, Chevalier Lab</span>
+                </li>
+              </ul>
+            </div>
+
             {/* Focus Section Subheading */}
             <div className="mt-5 pt-4 border-t border-slate-200/75 flex items-center gap-2">
               <Compass className="w-5 h-5 text-[#4285F4] shrink-0" />
               <h2 className="text-lg sm:text-xl font-heading font-bold text-[#202124] tracking-tight">
-                What I&apos;m Focusing On
+                Focus On :
               </h2>
             </div>
 
@@ -128,7 +145,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm font-body text-[#475569] leading-relaxed">
-                  Designing scalable data workflows and automated pipelines to transform large-scale, raw datasets into clean, analysis-ready big data. Leveraging Python, Pandas, Matplotlib, and SQL to build predictive models, uncover trends, and create clear analytical visualizations. Focused on turning high-volume data into accurate forecasts and meaningful, data-driven decisions.
+                  Designing scalable data workflows to transform large-scale raw datasets into clean, analysis-ready big data. Leveraging Python, Pandas, Matplotlib, and SQL to build predictive models, uncover trends, and create clear visualizations for data-driven decisions.
                 </p>
               </div>
 
@@ -140,29 +157,29 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm font-body text-[#475569] leading-relaxed">
-                  Coordinating cross-functional teams, defining clear roadmaps, and keeping project milestones on track from initial planning to final delivery. Experienced in balancing timelines, systematic documentation, and team communication across software laboratory projects and campus initiatives. Committed to structured execution and transparent collaboration to deliver impactful results on schedule.
+                  Coordinating cross-functional teams, defining clear roadmaps, and keeping project milestones on track from initial planning to final delivery. Experienced in managing timelines, systematic documentation, and team communication to ensure impactful results on schedule.
                 </p>
               </div>
             </div>
 
             {/* Call To Action Buttons */}
-            <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 sm:mt-7 flex items-center gap-2 sm:gap-3 flex-nowrap sm:flex-wrap">
               <button
                 onClick={() => handleScroll('projects')}
-                className="btn-satin-blue px-6 py-3 rounded-xl text-white font-heading font-semibold text-xs sm:text-sm flex items-center gap-2 group cursor-pointer active:scale-[0.98] whitespace-nowrap"
+                className="btn-satin-blue px-3.5 py-2.5 sm:px-6 sm:py-3 rounded-xl text-white font-heading font-semibold text-[11px] sm:text-sm flex items-center gap-1.5 sm:gap-2 group cursor-pointer active:scale-[0.98] whitespace-nowrap shrink-0"
                 id="profile-cta-projects"
               >
                 <span>View Projects</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsCvModalOpen(true)}
-                className="card-satin px-5 py-3 rounded-xl border border-slate-200/90 hover:border-[#4285F4]/45 text-[#202124] hover:text-[#4285F4] font-heading font-semibold text-xs sm:text-sm flex items-center gap-2 cursor-pointer active:scale-[0.98] whitespace-nowrap"
+                className="card-satin px-3 py-2.5 sm:px-5 sm:py-3 rounded-xl border border-slate-200/90 hover:border-[#4285F4]/45 text-[#202124] hover:text-[#4285F4] font-heading font-semibold text-[11px] sm:text-sm flex items-center gap-1.5 sm:gap-2 cursor-pointer active:scale-[0.98] whitespace-nowrap shrink-0"
                 id="profile-cta-cv"
               >
-                <FileText className="w-4 h-4 text-[#4285F4]" />
+                <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#4285F4]" />
                 <span>View CV</span>
               </button>
 
@@ -170,7 +187,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
                 href="https://instagram.com/joannamt_"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="card-satin w-11 h-11 rounded-xl border border-slate-200/90 hover:border-[#DD2A7B]/45 transition-all flex items-center justify-center group cursor-pointer"
+                className="card-satin w-9 h-9 sm:w-11 sm:h-11 rounded-xl border border-slate-200/90 hover:border-[#DD2A7B]/45 transition-all flex items-center justify-center group cursor-pointer shrink-0"
                 title="Instagram (@joannamt_)"
                 aria-label="Instagram Profile"
                 id="profile-cta-instagram"
@@ -178,7 +195,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
-                  className="w-5 h-5 group-hover:scale-110 transition-transform"
+                  className="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-110 transition-transform"
                   aria-hidden="true"
                 >
                   <defs>
@@ -224,12 +241,12 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
                 href="https://www.linkedin.com/in/joannamt"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="card-satin w-11 h-11 rounded-xl border border-slate-200/90 text-[#0A66C2] hover:border-[#0A66C2]/45 transition-all flex items-center justify-center group cursor-pointer"
+                className="card-satin w-9 h-9 sm:w-11 sm:h-11 rounded-xl border border-slate-200/90 text-[#0A66C2] hover:border-[#0A66C2]/45 transition-all flex items-center justify-center group cursor-pointer shrink-0"
                 title="LinkedIn Profile"
                 aria-label="LinkedIn Profile"
                 id="profile-cta-linkedin"
               >
-                <Linkedin className="w-5 h-5 text-[#0A66C2] group-hover:scale-110 transition-transform" />
+                <Linkedin className="w-4 h-4 sm:w-5 sm:h-5 text-[#0A66C2] group-hover:scale-110 transition-transform" />
               </a>
             </div>
           </motion.div>
