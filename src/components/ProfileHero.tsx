@@ -4,6 +4,7 @@ import {
   PROFILE_AVATAR,
   PROFILE_AVATAR_FALLBACK,
   EDUCATION_DATA,
+  PROFILE_DATA,
 } from '../data/portfolioData';
 import {
   GraduationCap,
@@ -14,7 +15,6 @@ import {
   FolderKanban,
   FileText,
 } from 'lucide-react';
-import { CvModal } from './CvModal';
 
 interface ProfileHeroProps {
   onOpenResume?: () => void;
@@ -22,7 +22,6 @@ interface ProfileHeroProps {
 
 export const ProfileHero: React.FC<ProfileHeroProps> = () => {
   const [avatarSrc, setAvatarSrc] = useState(PROFILE_AVATAR);
-  const [isCvModalOpen, setIsCvModalOpen] = useState(false);
 
   const handleScroll = (id: string) => {
     const element = document.getElementById(id);
@@ -44,8 +43,8 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.95, rotate: -2 }}
             animate={{ opacity: 1, scale: 1, rotate: -1.5 }}
-            whileHover={{ rotate: 0, scale: 1.02 }}
-            transition={{ type: 'spring', duration: 0.5, bounce: 0.15 }}
+            whileHover={{ rotate: 0, y: -5 }}
+            transition={{ type: 'spring', duration: 0.45, bounce: 0.15 }}
             className="lg:col-span-5 flex flex-col items-center lg:items-start justify-center"
           >
             <div className="relative w-full max-w-[290px] sm:max-w-[320px] md:max-w-[340px] mx-auto lg:mx-0 bg-white p-3.5 sm:p-4 pb-8 sm:pb-10 rounded-xl border border-slate-200/90 shadow-[0_20px_42px_-12px_rgba(15,23,42,0.12),0_4px_14px_-4px_rgba(66,133,244,0.08)] transition-all group">
@@ -53,9 +52,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
               <div
                 className="acrylic-tape absolute -top-3.5 left-1/2 -translate-x-1/2 w-24 sm:w-28 h-6 rounded-sm rotate-[-1.5deg] pointer-events-none z-10 overflow-hidden"
                 aria-hidden="true"
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent -skew-x-12" />
-              </div>
+              />
 
               {/* Photo Frame Inside Polaroid (Aspect Square) */}
               <div className="relative w-full aspect-square bg-slate-100 overflow-hidden rounded-lg border border-slate-200/70 shadow-inner">
@@ -69,13 +66,10 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
                     }
                   }}
                   alt="Joanna Michelle Tambunan"
-                  className="w-full h-full object-cover object-top transform group-hover:scale-105 transition duration-500"
+                  className="w-full h-full object-cover object-top"
                   referrerPolicy="no-referrer"
                   id="profile-avatar-img"
                 />
-
-                {/* Subtle glass light reflection */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/25 pointer-events-none" />
               </div>
             </div>
           </motion.div>
@@ -173,15 +167,16 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
                 <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => setIsCvModalOpen(true)}
+              <a
+                href={PROFILE_DATA.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="card-satin px-3 py-2.5 sm:px-5 sm:py-3 rounded-xl border border-slate-200/90 hover:border-[#4285F4]/45 text-[#202124] hover:text-[#4285F4] font-heading font-semibold text-[11px] sm:text-sm flex items-center gap-1.5 sm:gap-2 cursor-pointer active:scale-[0.98] whitespace-nowrap shrink-0"
                 id="profile-cta-cv"
               >
                 <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#4285F4]" />
                 <span>View CV</span>
-              </button>
+              </a>
 
               <a
                 href="https://instagram.com/joannamt_"
@@ -195,7 +190,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
-                  className="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-110 transition-transform"
+                  className="w-4 h-4 sm:w-5 sm:h-5"
                   aria-hidden="true"
                 >
                   <defs>
@@ -246,7 +241,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
                 aria-label="LinkedIn Profile"
                 id="profile-cta-linkedin"
               >
-                <Linkedin className="w-4 h-4 sm:w-5 sm:h-5 text-[#0A66C2] group-hover:scale-110 transition-transform" />
+                <Linkedin className="w-4 h-4 sm:w-5 sm:h-5 text-[#0A66C2]" />
               </a>
             </div>
           </motion.div>
@@ -298,12 +293,6 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
           </div>
         </motion.div>
       </div>
-
-      {/* CV Preview & Download Modal */}
-      <CvModal
-        isOpen={isCvModalOpen}
-        onClose={() => setIsCvModalOpen(false)}
-      />
     </section>
   );
 };

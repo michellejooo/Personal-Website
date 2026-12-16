@@ -12,9 +12,37 @@ import {
   Users,
   Eye,
   X,
-  ZoomIn,
   Images,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
+
+const GOOGLE_ACCENTS = [
+  {
+    color: '#4285F4',
+    pillClass: 'bg-[#4285F4]/10 text-[#1A73E8] border-[#4285F4]/25',
+    hoverBorder: 'hover:border-[#4285F4]/55',
+    activeBorder: 'border-[#4285F4]/65 ring-2 ring-[#4285F4]/15',
+  },
+  {
+    color: '#34A853',
+    pillClass: 'bg-[#34A853]/10 text-[#137333] border-[#34A853]/25',
+    hoverBorder: 'hover:border-[#34A853]/55',
+    activeBorder: 'border-[#34A853]/65 ring-2 ring-[#34A853]/15',
+  },
+  {
+    color: '#FBBC04',
+    pillClass: 'bg-[#FBBC04]/15 text-[#B45309] border-[#FBBC04]/35',
+    hoverBorder: 'hover:border-[#FBBC04]/70',
+    activeBorder: 'border-[#FBBC04]/75 ring-2 ring-[#FBBC04]/20',
+  },
+  {
+    color: '#EA4335',
+    pillClass: 'bg-[#EA4335]/10 text-[#C5221F] border-[#EA4335]/25',
+    hoverBorder: 'hover:border-[#EA4335]/55',
+    activeBorder: 'border-[#EA4335]/65 ring-2 ring-[#EA4335]/15',
+  },
+];
 
 const getCategoryBadgeStyle = (category: Project['category']) => {
   switch (category) {
@@ -29,8 +57,32 @@ const getCategoryBadgeStyle = (category: Project['category']) => {
   }
 };
 
+const getProjectNarrativeParagraphs = (project: Project): string[] => {
+  const desc = project.description.trim();
+  const longDesc = project.longDescription?.trim() || '';
+
+  if (!longDesc || longDesc === desc) {
+    return [desc];
+  }
+
+  if (longDesc.startsWith(desc)) {
+    const remainder = longDesc.slice(desc.length).trim();
+    return remainder ? [desc, remainder] : [longDesc];
+  }
+
+  const firstLongSentence = longDesc.split('. ')[0];
+  if (firstLongSentence && desc.includes(firstLongSentence)) {
+    const idx = desc.indexOf(firstLongSentence);
+    const prefix = desc.slice(0, idx).trim();
+    return prefix ? [prefix, longDesc] : [longDesc];
+  }
+
+  return [desc, longDesc];
+};
+
 export const ProjectsSection: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>('All');
+  const [expandedIds, setExpandedIds] = useState<string[]>([]);
   const [selectedPoster, setSelectedPoster] = useState<{ title: string; image: string } | null>(null);
   const [selectedProjectForPhotos, setSelectedProjectForPhotos] = useState<Project | null>(null);
 
@@ -41,6 +93,12 @@ export const ProjectsSection: React.FC = () => {
     if (activeFilter === 'All') return true;
     return project.category === activeFilter;
   });
+
+  const toggleProjectExpand = (id: string) => {
+    setExpandedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   return (
     <section id="projects" className="py-12 sm:py-20 bg-transparent relative transition-colors">
@@ -60,12 +118,12 @@ export const ProjectsSection: React.FC = () => {
             Featured Projects
           </h2>
           <p className="mt-2 text-xs sm:text-sm font-body text-[#5F6368]">
-            Full-stack web applications, backend services, data research, and interactive digital platforms
+            Click any project box to expand and read the full description, features, and tech stack
           </p>
           <div className="mt-3 w-16 h-1 bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC04] to-[#34A853] mx-auto rounded-full" />
         </motion.div>
 
-        {/* Project Filter Tabs (Interactive Segmented Controls) */}
+        {/* Project Filter Tabs */}
         {filters.length > 1 && (
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -93,197 +151,350 @@ export const ProjectsSection: React.FC = () => {
           </motion.div>
         )}
 
-        {/* Projects Cards Grid */}
-        <motion.div
-          layout
-          className={`mt-7 sm:mt-10 grid gap-5 sm:gap-7 ${
-            filteredProjects.length <= 2 || filteredProjects.length === 4
-              ? 'grid-cols-1 md:grid-cols-2 max-w-5xl mx-auto'
-              : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+        {/* Compact Square Cards Grid (items-start so expanded card stretches independently) */}
+        <div
+          className={`mt-7 sm:mt-10 grid gap-5 items-start ${
+            filteredProjects.length <= 2
+              ? 'grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto'
+              : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto'
           }`}
         >
           <AnimatePresence>
-            {filteredProjects.map((project, idx) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 'some' }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3, delay: idx * 0.05 }}
-                className="card-satin rounded-2xl sm:rounded-3xl border border-slate-200/85 flex flex-col hover:border-[#4285F4]/45 hover:-translate-y-0.5 group"
-                id={`project-card-${project.id}`}
-              >
-                {/* Image Thumbnail Container - Click opens proof photos */}
-                <div
-                  className="relative aspect-[16/10] sm:aspect-video max-h-44 sm:max-h-52 overflow-hidden bg-slate-900 group/thumb cursor-pointer"
-                  onClick={() => setSelectedProjectForPhotos(project)}
-                  title="Preview Image"
+            {filteredProjects.map((project, idx) => {
+              const isExpanded = expandedIds.includes(project.id);
+              const accent = GOOGLE_ACCENTS[idx % GOOGLE_ACCENTS.length];
+              const paragraphs = getProjectNarrativeParagraphs(project);
+
+              return (
+                <motion.div
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  whileHover={!isExpanded ? { y: -5 } : { y: -2 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{
+                    layout: { type: 'spring', stiffness: 250, damping: 26 },
+                    y: { duration: 0.2, ease: 'easeOut' },
+                    opacity: { duration: 0.28, delay: idx * 0.04 },
+                  }}
+                  onClick={() => toggleProjectExpand(project.id)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      toggleProjectExpand(project.id);
+                    }
+                  }}
+                  aria-expanded={isExpanded}
+                  className={`card-satin rounded-2xl border flex flex-col cursor-pointer select-none sm:select-auto transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] ${
+                    isExpanded
+                      ? `${accent.activeBorder} shadow-xl`
+                      : `border-slate-200/90 ${accent.hoverBorder} aspect-square`
+                  }`}
+                  id={`project-card-${project.id}`}
                 >
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition duration-500"
-                    referrerPolicy="no-referrer"
+                  {/* Google Accent Top Strip */}
+                  <div
+                    className="h-1 w-full shrink-0"
+                    style={{ backgroundColor: accent.color }}
                   />
 
-                  {/* Scrim Gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/15 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
-
-                  {/* Status Tag */}
-                  <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-slate-900/75 backdrop-blur-md border border-white/20 text-white text-[10px] sm:text-[11px] font-body font-medium px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full flex items-center gap-1.5 max-w-[65%]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#34A853] shrink-0" />
-                    <span className="truncate">{project.status}</span>
-                  </div>
-
-                  {/* Category Pill */}
-                  <div
-                    className={`absolute top-2.5 right-2.5 sm:top-3 sm:right-3 backdrop-blur-md text-[10px] font-heading font-bold tracking-wide px-2.5 py-1 rounded-lg flex items-center gap-1 shadow-sm ${getCategoryBadgeStyle(
-                      project.category
-                    )}`}
+                  {/* Square Header Thumbnail */}
+                  <motion.div
+                    layout="position"
+                    className={`relative w-full overflow-hidden bg-slate-900 shrink-0 transition-[height] duration-300 ease-out ${
+                      isExpanded ? 'h-44 sm:h-48' : 'h-[45%] min-h-[128px]'
+                    }`}
                   >
-                    {project.isScientificPaper && <BookOpen className="w-3 h-3" />}
-                    <span>{project.category}</span>
-                  </div>
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover object-center"
+                      referrerPolicy="no-referrer"
+                    />
 
-                  {/* Hover indicator */}
-                  <div className="absolute inset-0 bg-slate-950/45 backdrop-blur-[1px] opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-heading font-semibold pointer-events-none">
-                    <ZoomIn className="w-4 h-4 text-[#8AB4F8]" />
-                    <span>Preview Image</span>
-                  </div>
-                </div>
+                    {/* Scrim Gradient */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/15 to-transparent" />
 
-                {/* Content Details */}
-                <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    {/* Quiet Unboxed Metadata */}
-                    {(project.organization || project.role || project.isScientificPaper) && (
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-2 text-[11px] font-body text-[#5F6368]">
-                        {project.isScientificPaper && (
-                          <span className="text-[#EA4335] font-medium">Scientific Paper</span>
-                        )}
-                        {project.isScientificPaper && project.organization && (
-                          <span aria-hidden="true">·</span>
-                        )}
-                        {project.organization && (
-                          <span className="font-medium text-[#202124]">{project.organization}</span>
-                        )}
-                        {project.role && (
-                          <>
-                            <span aria-hidden="true">·</span>
-                            <span className="text-[#4285F4] font-medium">Role: {project.role}</span>
-                          </>
-                        )}
-                      </div>
-                    )}
+                    {/* Status Pill */}
+                    <div className="absolute top-2.5 left-2.5 bg-slate-900/75 backdrop-blur-md border border-white/20 text-white text-[10px] font-body font-medium px-2 py-0.5 rounded-full flex items-center gap-1.5 max-w-[56%]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#34A853] shrink-0" />
+                      <span className="truncate">{project.status}</span>
+                    </div>
 
-                    <h3
-                      className="text-base sm:text-lg font-heading font-bold text-[#202124] group-hover:text-[#4285F4] leading-snug cursor-pointer transition-colors"
-                      onClick={() => setSelectedProjectForPhotos(project)}
+                    {/* Category Badge */}
+                    <div
+                      className={`absolute top-2.5 right-2.5 backdrop-blur-md text-[10px] font-heading font-bold tracking-wide px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-sm ${getCategoryBadgeStyle(
+                        project.category
+                      )}`}
                     >
-                      {project.title}
-                    </h3>
-
-                    {project.paperAuthors && (
-                      <div className="mt-1.5 flex items-center gap-1.5 text-[11px] font-body text-[#5F6368] italic">
-                        <Users className="w-3 h-3 text-[#4285F4] shrink-0" />
-                        <span>Penulis: {project.paperAuthors}</span>
-                      </div>
-                    )}
-
-                    <p className="mt-2 text-xs font-body text-[#475569] leading-relaxed line-clamp-3 sm:line-clamp-none">
-                      {project.description}
-                    </p>
-
-                    {/* Features list bullet previews */}
-                    {project.features && project.features.length > 0 && (
-                      <div className="mt-3 sm:mt-4 space-y-1.5">
-                        {project.features.slice(0, 4).map((feat, idx) => (
-                          <div key={idx} className="flex items-start gap-2 text-[11px] font-body text-[#475569]">
-                            <CheckCircle className="w-3.5 h-3.5 text-[#34A853] shrink-0 mt-0.5" />
-                            <span className="leading-snug">{feat}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-200/80">
-                    {/* Tech Stack Chips */}
-                    <div className="flex flex-wrap gap-1.5 mb-3.5">
-                      {project.techStack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 rounded-md bg-slate-100/90 text-[#334155] text-[10px] font-metadata font-medium border border-slate-200/80 whitespace-nowrap"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                      {project.isScientificPaper && <BookOpen className="w-2.5 h-2.5" />}
+                      <span>{project.category}</span>
                     </div>
 
-                    {/* Action Links & Preview Image Button */}
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProjectForPhotos(project)}
-                        className="btn-satin-blue flex-1 min-w-[120px] py-2 sm:py-2.5 px-3.5 rounded-xl text-white text-xs font-heading font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] whitespace-nowrap"
-                        title="Preview Image"
-                        id={`btn-photos-${project.id}`}
+                    {/* Quick Preview Image Pill Button */}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedProjectForPhotos(project);
+                      }}
+                      className="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-slate-900/75 hover:bg-[#4285F4] text-white text-[10px] font-heading font-semibold backdrop-blur-md border border-white/20 flex items-center gap-1 transition-colors cursor-pointer"
+                      title="Preview Image"
+                      id={`btn-photos-${project.id}`}
+                    >
+                      <Images className="w-3 h-3" />
+                      <span>Preview</span>
+                    </button>
+                  </motion.div>
+
+                  {/* Card Body */}
+                  <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between min-h-0">
+                    <div className="min-h-0">
+                      {(project.organization || project.role) && (
+                        <div className="flex items-center gap-1.5 mb-1 text-[10px] font-body text-[#5F6368] truncate">
+                          {project.organization && (
+                            <span className="font-medium text-[#202124] truncate">
+                              {project.organization}
+                            </span>
+                          )}
+                          {project.organization && project.role && <span aria-hidden="true">·</span>}
+                          {project.role && (
+                            <span className="text-[#4285F4] font-medium shrink-0">
+                              {project.role}
+                            </span>
+                          )}
+                        </div>
+                      )}
+
+                      <h3
+                        className={`font-heading font-bold text-[#202124] group-hover:text-[#4285F4] leading-snug transition-colors ${
+                          isExpanded ? 'text-base sm:text-lg' : 'text-sm sm:text-[15px] line-clamp-2'
+                        }`}
                       >
-                        <Images className="w-3.5 h-3.5" />
-                        <span>Preview Image</span>
-                      </button>
+                        {project.title}
+                      </h3>
 
-                      {project.liveUrl && project.liveUrl !== '#' && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="py-2 sm:py-2.5 px-3 rounded-xl bg-[#34A853]/10 text-[#137333] hover:bg-[#34A853] hover:text-white text-xs font-heading font-semibold flex items-center justify-center gap-1.5 border border-[#34A853]/25 transition-colors whitespace-nowrap"
-                          title="Visit Live Website"
-                          id={`btn-live-${project.id}`}
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                          <span>Live Demo</span>
-                        </a>
+                      {!isExpanded && (
+                        <p className="mt-1.5 text-[11px] sm:text-xs font-body text-[#5F6368] leading-relaxed line-clamp-2">
+                          {project.description}
+                        </p>
                       )}
+                    </div>
 
-                      {project.essayUrl && (
-                        <a
-                          href={project.essayUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="py-2 sm:py-2.5 px-3 rounded-xl bg-slate-100 text-[#202124] hover:bg-slate-200/80 text-xs font-heading font-semibold flex items-center justify-center gap-1.5 border border-slate-200/90 transition-colors whitespace-nowrap"
-                          title="Buka Dokumen Essay"
-                          id={`btn-essay-${project.id}`}
+                    {/* Expanded Long Explanation Section (stretches vertically with motion when clicked) */}
+                    <AnimatePresence initial={false}>
+                      {isExpanded && (
+                        <motion.div
+                          key="expanded-details"
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
                         >
-                          <FileText className="w-3.5 h-3.5 text-[#EA4335]" />
-                          <span className="hidden sm:inline">Essay</span>
-                          <ExternalLink className="w-3 h-3 opacity-70" />
-                        </a>
+                          <div className="pt-3 mt-3 border-t border-slate-200/80 space-y-3.5">
+                            {project.paperAuthors && (
+                              <motion.div
+                                initial={{ opacity: 0, y: 8 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.25, delay: 0.04 }}
+                                className="flex items-center gap-1.5 text-[11px] font-body text-[#5F6368] italic"
+                              >
+                                <Users className="w-3.5 h-3.5 text-[#4285F4] shrink-0" />
+                                <span>Penulis: {project.paperAuthors}</span>
+                              </motion.div>
+                            )}
+
+                            {/* Full Long Description Paragraphs */}
+                            <motion.div
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.28, delay: 0.06 }}
+                              className="space-y-2.5"
+                            >
+                              {paragraphs.map((para, pIdx) => (
+                                <p
+                                  key={pIdx}
+                                  className="text-xs font-body text-[#334155] leading-relaxed"
+                                >
+                                  {para}
+                                </p>
+                              ))}
+                            </motion.div>
+
+                            {/* Full Features List */}
+                            {project.features && project.features.length > 0 && (
+                              <motion.div
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.28, delay: 0.12 }}
+                                className="space-y-1.5 pt-1"
+                              >
+                                <div className="text-[10px] font-metadata font-semibold uppercase tracking-wider text-[#34A853]">
+                                  Key Features
+                                </div>
+                                {project.features.map((feat, fIdx) => (
+                                  <div
+                                    key={fIdx}
+                                    className="flex items-start gap-2 text-[11px] font-body text-[#475569]"
+                                  >
+                                    <CheckCircle className="w-3.5 h-3.5 text-[#34A853] shrink-0 mt-0.5" />
+                                    <span className="leading-snug">{feat}</span>
+                                  </div>
+                                ))}
+                              </motion.div>
+                            )}
+
+                            {/* Full Tech Stack */}
+                            <motion.div
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.28, delay: 0.16 }}
+                              className="pt-1"
+                            >
+                              <div className="text-[10px] font-metadata font-semibold uppercase tracking-wider text-[#5F6368] mb-1.5">
+                                Tech Stack & Tools
+                              </div>
+                              <div className="flex flex-wrap gap-1.5">
+                                {project.techStack.map((tech) => (
+                                  <span
+                                    key={tech}
+                                    className="px-2 py-0.5 rounded-md bg-slate-100/90 text-[#334155] text-[10px] font-metadata font-medium border border-slate-200/80 whitespace-nowrap"
+                                  >
+                                    {tech}
+                                  </span>
+                                ))}
+                              </div>
+                            </motion.div>
+
+                            {/* Full Action Buttons inside Expanded Box */}
+                            <motion.div
+                              initial={{ opacity: 0, y: 8 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.25, delay: 0.2 }}
+                              className="flex flex-wrap items-center gap-2 pt-1"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <button
+                                type="button"
+                                onClick={() => setSelectedProjectForPhotos(project)}
+                                className="btn-satin-blue py-1.5 px-3 rounded-xl text-white text-[11px] font-heading font-semibold flex items-center gap-1.5 cursor-pointer active:scale-[0.98]"
+                              >
+                                <Images className="w-3.5 h-3.5" />
+                                <span>Preview Image</span>
+                              </button>
+
+                              {project.liveUrl && project.liveUrl !== '#' && (
+                                <a
+                                  href={project.liveUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="py-1.5 px-3 rounded-xl bg-[#34A853]/10 text-[#137333] hover:bg-[#34A853] hover:text-white text-[11px] font-heading font-semibold flex items-center gap-1.5 border border-[#34A853]/25 transition-colors"
+                                  id={`btn-live-${project.id}`}
+                                >
+                                  <ExternalLink className="w-3.5 h-3.5" />
+                                  <span>Live Demo</span>
+                                </a>
+                              )}
+
+                              {project.essayUrl && (
+                                <a
+                                  href={project.essayUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="py-1.5 px-3 rounded-xl bg-slate-100 text-[#202124] hover:bg-slate-200/80 text-[11px] font-heading font-semibold flex items-center gap-1.5 border border-slate-200/90 transition-colors"
+                                  id={`btn-essay-${project.id}`}
+                                >
+                                  <FileText className="w-3.5 h-3.5 text-[#EA4335]" />
+                                  <span>Essay</span>
+                                </a>
+                              )}
+
+                              {project.githubUrl && project.githubUrl !== '#' && (
+                                <a
+                                  href={project.githubUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="py-1.5 px-3 rounded-xl bg-slate-100 text-[#202124] hover:bg-slate-200/80 text-[11px] font-heading font-semibold flex items-center gap-1.5 border border-slate-200/90 transition-colors"
+                                  id={`btn-github-${project.id}`}
+                                >
+                                  <Github className="w-3.5 h-3.5" />
+                                  <span>GitHub</span>
+                                </a>
+                              )}
+                            </motion.div>
+                          </div>
+                        </motion.div>
                       )}
+                    </AnimatePresence>
 
-                      {project.githubUrl && project.githubUrl !== '#' && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="py-2 sm:py-2.5 px-3 rounded-xl bg-slate-100 text-[#202124] hover:bg-slate-200/80 text-xs font-heading font-semibold flex items-center justify-center gap-1.5 border border-slate-200/90 transition-colors whitespace-nowrap"
-                          title="View GitHub Repository"
-                          id={`btn-github-${project.id}`}
+                    {/* Compact Bottom Strip (Always visible, toggles expand/collapse) */}
+                    <div className="mt-2.5 pt-2.5 border-t border-slate-200/75 flex items-center justify-between gap-2 shrink-0">
+                      <span
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-heading font-semibold ${accent.pillClass}`}
+                      >
+                        <span>{isExpanded ? 'Show Less' : 'Read More'}</span>
+                        {isExpanded ? (
+                          <ChevronUp className="w-3 h-3" />
+                        ) : (
+                          <ChevronDown className="w-3 h-3" />
+                        )}
+                      </span>
+
+                      {/* Quick External Icons when collapsed */}
+                      {!isExpanded && (
+                        <div
+                          className="flex items-center gap-1.5"
+                          onClick={(e) => e.stopPropagation()}
                         >
-                          <Github className="w-3.5 h-3.5 text-[#202124]" />
-                          <span className="hidden sm:inline">GitHub</span>
-                        </a>
+                          {project.liveUrl && project.liveUrl !== '#' && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-1 rounded-lg bg-[#34A853]/10 text-[#137333] hover:bg-[#34A853] hover:text-white border border-[#34A853]/25 transition-colors"
+                              title="Visit Live Website"
+                            >
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
+
+                          {project.essayUrl && (
+                            <a
+                              href={project.essayUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-1 rounded-lg bg-slate-100 text-[#EA4335] hover:bg-[#EA4335] hover:text-white border border-slate-200 transition-colors"
+                              title="Buka Dokumen Essay"
+                            >
+                              <FileText className="w-3 h-3" />
+                            </a>
+                          )}
+
+                          {project.githubUrl && project.githubUrl !== '#' && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-1 rounded-lg bg-slate-100 text-[#202124] hover:bg-[#202124] hover:text-white border border-slate-200 transition-colors"
+                              title="View GitHub Repository"
+                            >
+                              <Github className="w-3 h-3" />
+                            </a>
+                          )}
+                        </div>
                       )}
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
 
       {/* Project Proof Photos Lightbox Modal */}
