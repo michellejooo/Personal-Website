@@ -14,7 +14,6 @@ import {
   X,
   Images,
   ChevronDown,
-  ChevronUp,
 } from 'lucide-react';
 
 const GOOGLE_ACCENTS = [
@@ -168,15 +167,13 @@ export const ProjectsSection: React.FC = () => {
               return (
                 <motion.div
                   key={project.id}
-                  layout
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={!isExpanded ? { y: -5 } : { y: -2 }}
+                  whileHover={{ y: -5 }}
                   viewport={{ once: true, amount: 'some' }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{
-                    layout: { type: 'spring', stiffness: 250, damping: 26 },
-                    y: { duration: 0.2, ease: 'easeOut' },
+                    y: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
                     opacity: { duration: 0.28, delay: idx * 0.04 },
                   }}
                   onClick={() => toggleProjectExpand(project.id)}
@@ -189,10 +186,10 @@ export const ProjectsSection: React.FC = () => {
                     }
                   }}
                   aria-expanded={isExpanded}
-                  className={`card-satin rounded-2xl border flex flex-col cursor-pointer select-none sm:select-auto transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] ${
+                  className={`relative overflow-hidden rounded-2xl border bg-white/92 sm:bg-white/86 sm:backdrop-blur-md flex flex-col cursor-pointer select-none sm:select-auto transition-[border-color,box-shadow] duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] ${
                     isExpanded
-                      ? `${accent.activeBorder} shadow-xl`
-                      : `border-slate-200/90 ${accent.hoverBorder} aspect-square`
+                      ? `${accent.activeBorder} shadow-[0_16px_36px_-10px_rgba(66,133,244,0.18)]`
+                      : `border-slate-200/90 ${accent.hoverBorder} shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_26px_-8px_rgba(66,133,244,0.14)]`
                   }`}
                   id={`project-card-${project.id}`}
                 >
@@ -202,13 +199,8 @@ export const ProjectsSection: React.FC = () => {
                     style={{ backgroundColor: accent.color }}
                   />
 
-                  {/* Square Header Thumbnail */}
-                  <motion.div
-                    layout="position"
-                    className={`relative w-full overflow-hidden bg-slate-900 shrink-0 transition-[height] duration-300 ease-out ${
-                      isExpanded ? 'h-44 sm:h-48' : 'h-[45%] min-h-[128px]'
-                    }`}
-                  >
+                  {/* Square Header Thumbnail (constant height prevents layout snap during expansion) */}
+                  <div className="relative w-full h-44 overflow-hidden bg-slate-900 shrink-0">
                     <img
                       src={project.image}
                       alt={project.title}
@@ -249,11 +241,12 @@ export const ProjectsSection: React.FC = () => {
                       <Images className="w-3 h-3" />
                       <span>Preview</span>
                     </button>
-                  </motion.div>
+                  </div>
 
                   {/* Card Body */}
-                  <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between min-h-0">
-                    <div className="min-h-0">
+                  <div className="p-4 flex-1 flex flex-col justify-between">
+                    {/* Consistent compact top area so all collapsed cards align as clean square boxes */}
+                    <div className="min-h-[96px] flex flex-col justify-start">
                       {(project.organization || project.role) && (
                         <div className="flex items-center gap-1.5 mb-1 text-[10px] font-body text-[#5F6368] truncate">
                           {project.organization && (
@@ -278,44 +271,67 @@ export const ProjectsSection: React.FC = () => {
                         {project.title}
                       </h3>
 
-                      {!isExpanded && (
-                        <p className="mt-1.5 text-[11px] sm:text-xs font-body text-[#5F6368] leading-relaxed line-clamp-2">
+                      {/* Smoothly collapsing 2-line preview when expanded */}
+                      <motion.div
+                        initial={false}
+                        animate={{
+                          height: isExpanded ? 0 : 'auto',
+                          opacity: isExpanded ? 0 : 1,
+                          marginTop: isExpanded ? 0 : 6,
+                        }}
+                        transition={{
+                          height: { duration: 0.34, ease: [0.16, 1, 0.3, 1] },
+                          opacity: { duration: 0.2, ease: 'easeOut' },
+                          marginTop: { duration: 0.34, ease: [0.16, 1, 0.3, 1] },
+                        }}
+                        className="overflow-hidden"
+                      >
+                        <p className="text-[11px] sm:text-xs font-body text-[#5F6368] leading-relaxed line-clamp-2">
                           {project.description}
                         </p>
-                      )}
+                      </motion.div>
                     </div>
 
-                    {/* Expanded Long Explanation Section (stretches vertically with motion when clicked) */}
+                    {/* Smoothly Expanding Long Description Drawer */}
                     <AnimatePresence initial={false}>
                       {isExpanded && (
                         <motion.div
                           key="expanded-details"
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                          className="overflow-hidden"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{
+                            height: 'auto',
+                            opacity: 1,
+                            transition: {
+                              height: { duration: 0.48, ease: [0.16, 1, 0.3, 1] },
+                              opacity: { duration: 0.34, delay: 0.08, ease: 'easeOut' },
+                            },
+                          }}
+                          exit={{
+                            height: 0,
+                            opacity: 0,
+                            transition: {
+                              height: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+                              opacity: { duration: 0.2, ease: 'easeIn' },
+                            },
+                          }}
+                          className="overflow-hidden will-change-[height,opacity]"
                         >
-                          <div className="pt-3 mt-3 border-t border-slate-200/80 space-y-3.5">
+                          <motion.div
+                            initial={{ y: 10 }}
+                            animate={{ y: 0 }}
+                            exit={{ y: 6 }}
+                            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                            className="pt-3 mt-2 border-t border-slate-200/80 space-y-3.5"
+                          >
                             {project.paperAuthors && (
-                              <motion.div
-                                initial={{ opacity: 0, y: 8 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.25, delay: 0.04 }}
-                                className="flex items-center gap-1.5 text-[11px] font-body text-[#5F6368] italic"
-                              >
+                              <div className="flex items-center gap-1.5 text-[11px] font-body text-[#5F6368] italic">
                                 <Users className="w-3.5 h-3.5 text-[#4285F4] shrink-0" />
                                 <span>Penulis: {project.paperAuthors}</span>
-                              </motion.div>
+                              </div>
                             )}
 
                             {/* Full Long Description Paragraphs */}
-                            <motion.div
-                              initial={{ opacity: 0, y: 10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ duration: 0.28, delay: 0.06 }}
-                              className="space-y-2.5"
-                            >
+                            <div className="space-y-2.5">
                               {paragraphs.map((para, pIdx) => (
                                 <p
                                   key={pIdx}
@@ -324,16 +340,11 @@ export const ProjectsSection: React.FC = () => {
                                   {para}
                                 </p>
                               ))}
-                            </motion.div>
+                            </div>
 
                             {/* Full Features List */}
                             {project.features && project.features.length > 0 && (
-                              <motion.div
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.28, delay: 0.12 }}
-                                className="space-y-1.5 pt-1"
-                              >
+                              <div className="space-y-1.5 pt-1">
                                 <div className="text-[10px] font-metadata font-semibold uppercase tracking-wider text-[#34A853]">
                                   Key Features
                                 </div>
@@ -346,16 +357,11 @@ export const ProjectsSection: React.FC = () => {
                                     <span className="leading-snug">{feat}</span>
                                   </div>
                                 ))}
-                              </motion.div>
+                              </div>
                             )}
 
                             {/* Full Tech Stack */}
-                            <motion.div
-                              initial={{ opacity: 0, y: 10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ duration: 0.28, delay: 0.16 }}
-                              className="pt-1"
-                            >
+                            <div className="pt-1">
                               <div className="text-[10px] font-metadata font-semibold uppercase tracking-wider text-[#5F6368] mb-1.5">
                                 Tech Stack & Tools
                               </div>
@@ -369,13 +375,10 @@ export const ProjectsSection: React.FC = () => {
                                   </span>
                                 ))}
                               </div>
-                            </motion.div>
+                            </div>
 
                             {/* Full Action Buttons inside Expanded Box */}
-                            <motion.div
-                              initial={{ opacity: 0, y: 8 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ duration: 0.25, delay: 0.2 }}
+                            <div
                               className="flex flex-wrap items-center gap-2 pt-1"
                               onClick={(e) => e.stopPropagation()}
                             >
@@ -426,8 +429,8 @@ export const ProjectsSection: React.FC = () => {
                                   <span>GitHub</span>
                                 </a>
                               )}
-                            </motion.div>
-                          </div>
+                            </div>
+                          </motion.div>
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -438,11 +441,13 @@ export const ProjectsSection: React.FC = () => {
                         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-heading font-semibold ${accent.pillClass}`}
                       >
                         <span>{isExpanded ? 'Show Less' : 'Read More'}</span>
-                        {isExpanded ? (
-                          <ChevronUp className="w-3 h-3" />
-                        ) : (
+                        <motion.span
+                          animate={{ rotate: isExpanded ? 180 : 0 }}
+                          transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                          className="inline-flex"
+                        >
                           <ChevronDown className="w-3 h-3" />
-                        )}
+                        </motion.span>
                       </span>
 
                       {/* Quick External Icons when collapsed */}
