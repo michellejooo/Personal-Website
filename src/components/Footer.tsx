@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { NAV_ITEMS } from './Navbar';
 import { PROFILE_DATA } from '../data/portfolioData';
 import { ArrowUp, Linkedin, Github, Instagram, FileText } from 'lucide-react';
@@ -10,7 +11,13 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="bg-white/65 backdrop-blur-xl border-t border-white/85 ring-1 ring-slate-200/60 py-8 sm:py-10 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.35 }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
           {/* Quick Navigation Links */}
           <div className="w-full md:w-auto">
@@ -92,7 +99,7 @@ export const Footer: React.FC = () => {
             <Instagram className="w-3 h-3" />
           </a>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 };

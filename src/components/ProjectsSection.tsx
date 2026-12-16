@@ -46,7 +46,13 @@ export const ProjectsSection: React.FC = () => {
     <section id="projects" className="py-12 sm:py-20 bg-transparent relative transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title */}
-        <div className="text-center max-w-3xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.35 }}
+          className="text-center max-w-3xl mx-auto"
+        >
           <span className="text-xs font-metadata font-medium text-[#4285F4] tracking-wider">
             03 · Portfolio Showcase
           </span>
@@ -57,11 +63,17 @@ export const ProjectsSection: React.FC = () => {
             Full-stack web applications, backend services, data research, and interactive digital platforms
           </p>
           <div className="mt-3 w-16 h-1 bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC04] to-[#34A853] mx-auto rounded-full" />
-        </div>
+        </motion.div>
 
         {/* Project Filter Tabs (Interactive Segmented Controls) */}
         {filters.length > 1 && (
-          <div className="mt-7 sm:mt-10 flex items-center justify-center">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.3, delay: 0.05 }}
+            className="mt-7 sm:mt-10 flex items-center justify-center"
+          >
             <div className="glass-badge inline-flex items-center gap-1 p-1.5 rounded-2xl overflow-x-auto max-w-full">
               {filters.map((filter) => (
                 <button
@@ -78,7 +90,7 @@ export const ProjectsSection: React.FC = () => {
                 </button>
               ))}
             </div>
-          </div>
+          </motion.div>
         )}
 
         {/* Projects Cards Grid */}
@@ -91,14 +103,15 @@ export const ProjectsSection: React.FC = () => {
           }`}
         >
           <AnimatePresence>
-            {filteredProjects.map((project) => (
+            {filteredProjects.map((project, idx) => (
               <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.3, delay: idx * 0.05 }}
                 className="card-satin rounded-2xl sm:rounded-3xl border border-slate-200/85 flex flex-col hover:border-[#4285F4]/45 hover:-translate-y-0.5 group"
                 id={`project-card-${project.id}`}
               >
@@ -186,7 +199,7 @@ export const ProjectsSection: React.FC = () => {
                     {/* Features list bullet previews */}
                     {project.features && project.features.length > 0 && (
                       <div className="mt-3 sm:mt-4 space-y-1.5">
-                        {project.features.slice(0, 2).map((feat, idx) => (
+                        {project.features.slice(0, 4).map((feat, idx) => (
                           <div key={idx} className="flex items-start gap-2 text-[11px] font-body text-[#475569]">
                             <CheckCircle className="w-3.5 h-3.5 text-[#34A853] shrink-0 mt-0.5" />
                             <span className="leading-snug">{feat}</span>
@@ -221,6 +234,20 @@ export const ProjectsSection: React.FC = () => {
                         <Images className="w-3.5 h-3.5" />
                         <span>Preview Image</span>
                       </button>
+
+                      {project.liveUrl && project.liveUrl !== '#' && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="py-2 sm:py-2.5 px-3 rounded-xl bg-[#34A853]/10 text-[#137333] hover:bg-[#34A853] hover:text-white text-xs font-heading font-semibold flex items-center justify-center gap-1.5 border border-[#34A853]/25 transition-colors whitespace-nowrap"
+                          title="Visit Live Website"
+                          id={`btn-live-${project.id}`}
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Live Demo</span>
+                        </a>
+                      )}
 
                       {project.essayUrl && (
                         <a

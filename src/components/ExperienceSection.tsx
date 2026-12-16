@@ -80,7 +80,13 @@ export const ExperienceSection: React.FC = () => {
     <section id="experience" className="py-12 sm:py-20 relative bg-transparent transition-colors">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.35 }}
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-14"
+        >
           <div className="glass-badge inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[#4285F4] font-metadata text-[11px] font-medium tracking-wider mb-3">
             <span>04 · Leadership &amp; Track Record</span>
           </div>
@@ -91,7 +97,7 @@ export const ExperienceSection: React.FC = () => {
             Organizational leadership, administrative coordination, and team collaboration roles
           </p>
           <div className="mt-3 w-16 h-1 bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC04] to-[#34A853] mx-auto rounded-full" />
-        </div>
+        </motion.div>
 
         {/* Google Material 3 Vertical Timeline */}
         <div className="relative pl-7 sm:pl-11">
@@ -116,10 +122,10 @@ export const ExperienceSection: React.FC = () => {
               return (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.25, delay: idx * 0.04 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ duration: 0.3, delay: idx * 0.04 }}
                   className="relative"
                   id={`experience-card-${item.id}`}
                 >

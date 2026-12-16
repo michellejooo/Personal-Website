@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBF7" />
+      <stop offset="55%" stop-color="#FFF4EA" />
+      <stop offset="100%" stop-color="#F8FAFC" />
+    </linearGradient>
+    <radialGradient id="orangeGlow" cx="85%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="blueGlow" cx="15%" cy="88%" r="50%">
+      <stop offset="0%" stop-color="#4285F4" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#4285F4" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#CBD5E1" stroke-width="0.7" stroke-opacity="0.38" />
+    </pattern>
+  </defs>
+
+  <!-- Clean Technical Canvas -->
+  <rect width="1200" height="675" fill="url(#bgGrad)" />
+  <rect width="1200" height="675" fill="url(#grid)" />
+  <rect width="1200" height="675" fill="url(#orangeGlow)" />
+  <rect width="1200" height="675" fill="url(#blueGlow)" />
+
+  <!-- Official MESIN.KU Orange Gear Mark (from live site favicon) -->
+  <g transform="translate(88, 92)">
+    <rect width="74" height="74" rx="18" fill="#EA580C" />
+    <circle cx="37" cy="37" r="11.5" fill="none" stroke="#FFFFFF" stroke-width="5.5" />
+    <path d="M37 11.5v7M37 55.5v7M11.5 37h7M55.5 37h7M19 19l4.9 4.9M50.1 50.1l4.9 4.9M55 19l-4.9 4.9M23.9 50.1L19 55" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Brand & Tagline -->
+  <text x="184" y="126" fill="#0F172A" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8">
+    MESIN.KU
+  </text>
+  <text x="184" y="158" fill="#EA580C" font-family="'JetBrains Mono', monospace" font-size="18" font-weight="600" letter-spacing="0.4">
+    Industrial Machine Learning · Digital Experience
+  </text>
+
+  <!-- Main Headline -->
+  <text x="88" y="246" fill="#0F172A" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="42" font-weight="800" letter-spacing="-1">
+    Making Industrial Machine Learning
+  </text>
+  <text x="88" y="298" fill="#0F172A" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="42" font-weight="800" letter-spacing="-1">
+    Accessible Through Digital Experiences
+  </text>
+
+  <!-- 4 Clean Feature Module Pills -->
+  <g transform="translate(88, 356)">
+    <!-- Card 1 -->
+    <rect x="0" y="0" width="496" height="106" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+    <rect x="20" y="24" width="48" height="48" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5" />
+    <circle cx="44" cy="48" r="10" fill="none" stroke="#EA580C" stroke-width="2.5" />
+    <path d="M51 55l6 6" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" />
+    <text x="84" y="45" fill="#0F172A" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="700">Machine Exploration</text>
+    <text x="84" y="72" fill="#475569" font-family="'DM Sans', system-ui, sans-serif" font-size="15">Explore components &amp; functions digitally</text>
+
+    <!-- Card 2 -->
+    <rect x="528" y="0" width="496" height="106" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+    <rect x="548" y="24" width="48" height="48" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5" />
+    <path d="M560 58v-10M572 58V38M584 58V44" stroke="#4285F4" stroke-width="3.2" stroke-linecap="round" />
+    <text x="612" y="45" fill="#0F172A" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="700">Machine Monitoring Dashboard</text>
+    <text x="612" y="72" fill="#475569" font-family="'DM Sans', system-ui, sans-serif" font-size="15">Real-time status &amp; performance telemetry</text>
+
+    <!-- Card 3 -->
+    <rect x="0" y="130" width="496" height="106" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+    <rect x="20" y="154" width="48" height="48" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5" />
+    <path d="M44 166l11 20H33l11-20z" fill="none" stroke="#EA4335" stroke-width="2.4" stroke-linejoin="round" />
+    <line x1="44" y1="175" x2="44" y2="180" stroke="#EA4335" stroke-width="2.4" stroke-linecap="round" />
+    <text x="84" y="175" fill="#0F172A" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="700">Troubleshooting Assistant</text>
+    <text x="84" y="202" fill="#475569" font-family="'DM Sans', system-ui, sans-serif" font-size="15">Identify errors, causes &amp; initial guidance</text>
+
+    <!-- Card 4 -->
+    <rect x="528" y="130" width="496" height="106" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+    <rect x="548" y="154" width="48" height="48" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5" />
+    <path d="M562 178l7 7 15-15" fill="none" stroke="#34A853" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="612" y="175" fill="#0F172A" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="700">Interactive Operation Guide</text>
+    <text x="612" y="202" fill="#475569" font-family="'DM Sans', system-ui, sans-serif" font-size="15">Step-by-step structured operating steps</text>
+  </g>
+</svg>

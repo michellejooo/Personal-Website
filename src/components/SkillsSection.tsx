@@ -100,7 +100,13 @@ export const SkillsSection: React.FC = () => {
     <section id="skills" className="py-16 sm:py-20 relative bg-transparent transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.35 }}
+          className="text-center max-w-3xl mx-auto"
+        >
           <div className="glass-badge inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[#4285F4] font-metadata text-[11px] font-medium tracking-wider mb-3">
             <Boxes className="w-3.5 h-3.5" />
             <span>02 · Structured Stack</span>
@@ -112,7 +118,7 @@ export const SkillsSection: React.FC = () => {
             Categorized technical stack, analytical tools, programming languages, and soft skills
           </p>
           <div className="mt-3 w-16 h-1 bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC04] to-[#34A853] mx-auto rounded-full" />
-        </div>
+        </motion.div>
 
         {/* Grouped Skills Cards Grid */}
         <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 max-w-5xl mx-auto gap-4 sm:gap-6 items-stretch">
@@ -127,10 +133,10 @@ export const SkillsSection: React.FC = () => {
             return (
               <motion.div
                 key={group.id}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.25, delay: groupIdx * 0.04 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.3, delay: groupIdx * 0.06 }}
                 className={`card-satin rounded-2xl border border-slate-200/85 ${accent.hoverBorder} hover:-translate-y-0.5 flex flex-col group`}
                 id={`skill-group-${group.id}`}
               >
@@ -191,7 +197,13 @@ export const SkillsSection: React.FC = () => {
 
         {/* Proof of Skills Sub-section */}
         <div id="proof-of-skills" className="mt-16 sm:mt-20 pt-10 sm:pt-14 border-t border-slate-200/85">
-          <div className="text-center max-w-3xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.35 }}
+            className="text-center max-w-3xl mx-auto"
+          >
             <span className="text-xs font-metadata font-medium text-[#34A853] tracking-wider">
               Verified Credentials
             </span>
@@ -202,17 +214,17 @@ export const SkillsSection: React.FC = () => {
               Industry-recognized certifications and professional credentials validating technical competencies
             </p>
             <div className="mt-3 w-16 h-1 bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC04] to-[#34A853] mx-auto rounded-full" />
-          </div>
+          </motion.div>
 
           {/* Compact Horizontal Certificates List */}
           <div className="mt-7 sm:mt-8 max-w-4xl mx-auto space-y-3">
             {CERTIFICATIONS_DATA.map((cert, idx) => (
               <motion.div
                 key={cert.id}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.22, delay: idx * 0.05 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.28, delay: idx * 0.06 }}
                 className="card-satin p-3 sm:p-3.5 rounded-2xl border border-slate-200/85 hover:border-[#4285F4]/45 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 group relative"
                 id={`proof-cert-${cert.id}`}
               >

@@ -1,21 +1,69 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Music, ExternalLink, Sparkles, Feather } from 'lucide-react';
+import { Music, ExternalLink, Sparkles, Pin } from 'lucide-react';
 
-const NOTE_ITEMS = [
-  "i'm an introvert person",
-  'i looOovee americano very much',
-  'i do cover songs for fun!!',
-  'i like discover things',
-  'say yes!! for new challenges',
-];
+interface StickyNoteData {
+  number: string;
+  text: string;
+  tilt: number;
+  tapeTilt: number;
+  bgClass: string;
+  borderClass: string;
+  numColor: string;
+  foldClass: string;
+}
 
-const ITEM_COLORS = [
-  'text-[#4285F4]',
-  'text-[#B06000]',
-  'text-[#EA4335]',
-  'text-[#34A853]',
-  'text-[#4285F4]',
+const STICKY_NOTES: StickyNoteData[] = [
+  {
+    number: '01',
+    text: "i'm an introvert person",
+    tilt: -3.5,
+    tapeTilt: 2.5,
+    bgClass: 'from-[#FFFDF0] via-[#FEF7D6] to-[#FDF0B8]',
+    borderClass: 'border-[#F3DC8B]/90',
+    numColor: 'text-[#1967D2]',
+    foldClass: 'from-[#EBD176]/75 via-[#F7E59D]/80',
+  },
+  {
+    number: '02',
+    text: 'i looOovee americano very much',
+    tilt: 3,
+    tapeTilt: -3,
+    bgClass: 'from-[#FFF9F2] via-[#FFEDD5] to-[#FED7AA]',
+    borderClass: 'border-[#FDBA74]/85',
+    numColor: 'text-[#B06000]',
+    foldClass: 'from-[#FDBA74]/75 via-[#FED7AA]/80',
+  },
+  {
+    number: '03',
+    text: 'i do cover songs for fun!!',
+    tilt: -2.5,
+    tapeTilt: 3,
+    bgClass: 'from-[#FFF5F5] via-[#FCE8E6] to-[#FAD2CF]',
+    borderClass: 'border-[#F5B7B1]/90',
+    numColor: 'text-[#C5221F]',
+    foldClass: 'from-[#F29B94]/70 via-[#FAD2CF]/80',
+  },
+  {
+    number: '04',
+    text: 'i like discover things',
+    tilt: 4,
+    tapeTilt: -2,
+    bgClass: 'from-[#F2FBF5] via-[#E6F4EA] to-[#CEEAD6]',
+    borderClass: 'border-[#A8DAB5]/90',
+    numColor: 'text-[#137333]',
+    foldClass: 'from-[#9BD4AB]/75 via-[#CEEAD6]/80',
+  },
+  {
+    number: '05',
+    text: 'say yes!! for new challenges',
+    tilt: -3,
+    tapeTilt: 2,
+    bgClass: 'from-[#F3F8FF] via-[#E8F0FE] to-[#D2E3FC]',
+    borderClass: 'border-[#AECBFA]/90',
+    numColor: 'text-[#1967D2]',
+    foldClass: 'from-[#9BBFF8]/75 via-[#D2E3FC]/80',
+  },
 ];
 
 export const MoreSection: React.FC = () => {
@@ -28,7 +76,13 @@ export const MoreSection: React.FC = () => {
     <section id="more" className="py-12 sm:py-16 relative transition-colors">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.35 }}
+          className="text-center max-w-2xl mx-auto mb-8 sm:mb-10"
+        >
           <div className="glass-badge inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[#4285F4] text-[11px] font-metadata font-medium lowercase tracking-wider mb-3">
             <Sparkles className="w-3 h-3 text-[#FBBC04]" />
             <span>off the resume</span>
@@ -40,92 +94,106 @@ export const MoreSection: React.FC = () => {
             a little sticky note about me &amp; my go-to soundtrack
           </p>
           <div className="mt-3 w-16 h-1 bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC04] to-[#34A853] mx-auto rounded-full" />
-        </div>
+        </motion.div>
 
-        {/* 2-Column Layout: Tilted Sticky Note (Left) + Unchanged Spotify Player (Right) */}
+        {/* 2-Column Layout: 5 Individual Tilted Sticky Notes (Left) + Unchanged Spotify Player (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center max-w-5xl mx-auto">
-          {/* Left Column: Tilted Sticky Note Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.35 }}
-            className="lg:col-span-7 flex justify-center"
-          >
-            <div className="relative w-full max-w-md sm:max-w-lg -rotate-2 hover:rotate-0 transition-transform duration-300 ease-out my-2">
-              {/* Transparent Acrylic Tape at Top Center */}
-              <div
-                className="acrylic-tape absolute -top-3.5 left-1/2 -translate-x-1/2 w-24 sm:w-28 h-6 rounded-sm rotate-[2deg] pointer-events-none z-20 overflow-hidden"
-                aria-hidden="true"
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent -skew-x-12" />
-              </div>
+          {/* Left Column: Pinned Fun Facts Sticky Notes Board */}
+          <div className="lg:col-span-7 flex flex-col items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.3 }}
+              className="inline-flex items-center gap-2 mb-5 px-3.5 py-1 rounded-full glass-badge text-xs font-heading font-bold text-[#202124] lowercase"
+            >
+              <Pin className="w-3.5 h-3.5 text-[#EA4335]" />
+              <span>fun facts about me</span>
+            </motion.div>
 
-              {/* Sticky Note Body */}
-              <div
-                className="relative rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-[#FFFDF0] via-[#FEF7D6] to-[#FDF0B8] border border-[#F3DC8B]/90 shadow-[0_18px_36px_-12px_rgba(176,122,12,0.18),0_4px_12px_-4px_rgba(15,23,42,0.08)] text-[#202124] overflow-hidden"
-                id="sticky-note-card"
-              >
-                {/* Top Gloss Highlight */}
-                <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/55 to-transparent pointer-events-none" />
+            {/* 5 Individual Tilted Pinned Sticky Notes */}
+            <div
+              className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 py-2"
+              id="sticky-notes-board"
+            >
+              {STICKY_NOTES.map((note, idx) => (
+                <motion.div
+                  key={note.number}
+                  initial={{
+                    opacity: 0,
+                    y: 22,
+                    scale: 0.9,
+                    rotate: note.tilt * 1.4,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    y: idx % 2 === 1 ? 6 : 0,
+                    scale: 1,
+                    rotate: note.tilt,
+                  }}
+                  whileHover={{
+                    rotate: 0,
+                    scale: 1.07,
+                    y: -6,
+                    zIndex: 20,
+                  }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{
+                    type: 'spring',
+                    stiffness: 260,
+                    damping: 20,
+                    delay: idx * 0.07,
+                  }}
+                  className="relative w-[150px] sm:w-[168px] min-h-[146px] sm:min-h-[160px] cursor-default select-none"
+                  id={`sticky-note-${idx + 1}`}
+                >
+                  {/* Transparent Acrylic Tape at Top Edge */}
+                  <div
+                    style={{ transform: `translateX(-50%) rotate(${note.tapeTilt}deg)` }}
+                    className="acrylic-tape absolute -top-2.5 left-1/2 w-14 sm:w-16 h-4 rounded-xs pointer-events-none z-20 overflow-hidden"
+                    aria-hidden="true"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent -skew-x-12" />
+                  </div>
 
-                {/* Sticky Note Header */}
-                <div className="relative flex items-center justify-between pb-3 mb-4 border-b border-[#E8D282]/70 pt-1">
-                  <h3 className="text-lg sm:text-xl font-heading font-bold text-[#202124] tracking-tight lowercase">
-                    fun facts about me
-                  </h3>
-                  <span className="font-metadata text-[11px] font-medium text-[#B06000]">
-                    5 things
-                  </span>
-                </div>
+                  {/* Individual Sticky Note Paper */}
+                  <div
+                    className={`relative h-full min-h-[146px] sm:min-h-[160px] rounded-xl p-4 pt-5 bg-gradient-to-br ${note.bgClass} border ${note.borderClass} shadow-[0_14px_26px_-10px_rgba(15,23,42,0.16),0_4px_10px_-3px_rgba(15,23,42,0.06)] flex flex-col justify-between overflow-hidden`}
+                  >
+                    {/* Top Gloss Highlight */}
+                    <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white/55 to-transparent pointer-events-none" />
 
-                {/* Exact 5 Numbered Items */}
-                <ol className="relative divide-y divide-[#E8D282]/50">
-                  {NOTE_ITEMS.map((item, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-baseline gap-3 py-2.5 first:pt-0 last:pb-0 text-xs sm:text-sm"
+                    <span
+                      className={`relative font-metadata text-[11px] font-bold tracking-tight ${note.numColor}`}
                     >
-                      <span
-                        className={`font-metadata font-bold text-xs sm:text-sm shrink-0 tabular-nums ${
-                          ITEM_COLORS[idx % ITEM_COLORS.length]
-                        }`}
-                      >
-                        {idx + 1}.
-                      </span>
-                      <span className="font-body font-medium text-[#2D2A24] leading-relaxed">
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
+                      #{note.number}
+                    </span>
 
-                {/* Sign-off Footer */}
-                <div className="relative mt-5 pt-3 border-t border-[#E8D282]/70 flex items-center justify-between text-[11px] font-body text-[#6B5B35] lowercase">
-                  <span className="flex items-center gap-1.5 font-medium text-[#202124]">
-                    <Feather className="w-3.5 h-3.5 text-[#B06000]" />
-                    <span>— joannamt</span>
-                  </span>
-                  <span className="font-metadata text-[10px] text-[#8C7540]">
-                    note to self
-                  </span>
-                </div>
+                    <p className="relative my-auto py-1 font-body font-semibold text-xs sm:text-[13px] text-[#202124] leading-snug lowercase">
+                      {note.text}
+                    </p>
 
-                {/* Subtle Bottom-Right Paper Fold Accent */}
-                <div
-                  className="absolute bottom-0 right-0 w-7 h-7 bg-gradient-to-tl from-[#EBD176]/75 via-[#F7E59D]/80 to-transparent rounded-tl-xl pointer-events-none"
-                  aria-hidden="true"
-                />
-              </div>
+                    <span className="relative text-[10px] font-metadata text-[#5F6368]/80 lowercase">
+                      — joannamt
+                    </span>
+
+                    {/* Bottom-Right Paper Fold Corner */}
+                    <div
+                      className={`absolute bottom-0 right-0 w-5 h-5 bg-gradient-to-tl ${note.foldClass} to-transparent rounded-tl-lg pointer-events-none`}
+                      aria-hidden="true"
+                    />
+                  </div>
+                </motion.div>
+              ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column: Spotify Music Player Card (Unchanged) */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.35, delay: 0.1 }}
             className="lg:col-span-5 flex flex-col justify-center items-center w-full"
           >
             <div className="w-full max-w-[380px] mx-auto flex flex-col">

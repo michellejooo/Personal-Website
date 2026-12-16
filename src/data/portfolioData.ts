@@ -158,24 +158,67 @@ export const SKILL_GROUPS_DATA: SkillGroup[] = [
 
 export const PROJECTS_DATA: Project[] = [
   {
-    id: 'event-kita',
-    title: 'EVENT.KITA – Campus Event Discovery & Management',
+    id: 'mesinku',
+    title: 'MESINKU – Interactive Industrial Machine Platform',
     description:
-      'Developed EVENT.KITA, an event management web application designed to simplify event discovery, registration, and management. The platform provides features such as event exploration, category filtering, event details, participant registration, calendar integration, and organizer dashboards. This project enhanced my experience in web development, system design, and building user-oriented digital solutions.',
+      'Making Industrial Machine Learning Accessible Through Digital Experiences. MESINKU is an interactive digital platform concept that allows users to explore and understand industrial machines without needing to visit a factory directly. Through an intuitive interface, users can discover machine components, understand their functions, monitor machine conditions, explore possible issues, and learn operating procedures through step-by-step visual guides designed for accessibility and UX.',
     longDescription:
-      'Developed EVENT.KITA, an event management web application designed to simplify event discovery, registration, and management. The platform provides features such as event exploration, category filtering, event details, participant registration, calendar integration, and organizer dashboards. This project enhanced my experience in web development, system design, and building user-oriented digital solutions.',
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'System Design', 'UI/UX'],
+      'MESINKU is an interactive digital platform concept that allows users to explore and understand industrial machines without needing to visit a factory directly. Through an intuitive interface, users can discover machine components, understand their functions, monitor machine conditions, explore possible issues, and learn operating procedures through step-by-step visual guides. The platform was designed with a focus on accessibility and user experience, helping beginners gain a better understanding of industrial automation through digital interaction.',
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX Design', 'Interactive Learning'],
     category: 'Web Development',
+    image: '/assets/mesinku_cover.svg',
+    status: 'Live / Active',
+    liveUrl: 'https://michellejooo.github.io/MesinKu/',
+    proofPhotos: [
+      { url: '/assets/mesinku_cover.svg' },
+    ],
+    features: [
+      'Machine Exploration: Explore machine components and understand their functions digitally.',
+      'Machine Monitoring Dashboard: View machine status and performance information.',
+      'Troubleshooting Assistant: Understand machine errors, possible causes, and initial guidance.',
+      'Interactive Operation Guide: Learn machine operation through structured, step-by-step instructions.',
+    ],
+  },
+  {
+    id: 'event-kita',
+    title: 'EVENT.KITA – Campus Event Management & E-Ticketing Platform',
+    description:
+      'EVENT.KITA is an end-to-end Full-Stack Web Development project designed as an integrated campus event management and e-ticketing platform. Engineered from the database layer up to the interactive user interface, the system seamlessly connects students, event organizers, and campus administrators within a single ecosystem—handling proposal submissions, administrative verification, promo-code ticket checkout, real-time notifications, and QR-based digital e-ticketing.',
+    longDescription:
+      'The application is powered on the backend by PHP 8.5 and the Laravel 12 framework using an MVC (Model-View-Controller) architecture, paired with a relational MySQL database for secure data persistence and role-based access control. On the frontend, it delivers a vibrant, responsive glassmorphism interface built with Laravel Blade, HTML5, CSS3, Bootstrap 5.3, and Vanilla JavaScript (ES6+) featuring a 5-event auto-slider, floating card animations, click-ripple feedback, and smooth scroll-reveal transitions. Developed using Visual Studio Code, Composer, Artisan CLI, Laragon/XAMPP, phpMyAdmin, Git, and GitHub, this project demonstrates complete full-stack engineering from server-side logic to client-side interactivity.',
+    techStack: [
+      'Full-Stack Development',
+      'Laravel 12',
+      'PHP 8.5',
+      'MySQL',
+      'Bootstrap 5',
+      'JavaScript (ES6+)',
+      'HTML5',
+      'CSS3',
+      'Laravel Blade',
+      'MVC Architecture',
+      'RESTful Routing',
+      'Composer',
+      'Artisan CLI',
+      'phpMyAdmin',
+      'Laragon',
+      'VS Code',
+      'Git',
+      'GitHub',
+    ],
+    category: 'Full Stack',
     image: '/assets/aistudio/image_4051e291.png',
     status: 'Completed',
-    githubUrl: 'https://github.com/michellejooo/EVENTKITA',
+    githubUrl: 'https://github.com/michellejooo/EVENTKITA2',
     liveUrl: '#',
     proofPhotos: [
       { url: '/assets/aistudio/image_4051e291.png' },
     ],
     features: [
-      'Event exploration with category filtering, quota tracking, and detailed views',
-      'Participant registration, calendar integration, and organizer dashboards',
+      'Proposal submissions, administrative verification & role-based access control',
+      'Promo-code ticket checkout, real-time notifications & QR-based digital e-ticketing',
+      'PHP 8.5 & Laravel 12 MVC backend with MySQL & RESTful routing',
+      'Glassmorphism UI with Laravel Blade, Bootstrap 5.3 & ES6+ auto-slider animations',
     ],
   },
   {

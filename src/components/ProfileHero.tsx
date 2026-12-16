@@ -145,7 +145,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm font-body text-[#475569] leading-relaxed">
-                  Designing scalable data workflows to transform large-scale raw datasets into clean, analysis-ready big data. Leveraging Python, Pandas, Matplotlib, and SQL to build predictive models, uncover trends, and create clear visualizations for data-driven decisions.
+                  Designing scalable data workflows to transform raw data into analysis-ready datasets, while leveraging Python, Pandas, Matplotlib, and SQL to build predictive models, uncover trends, and create clear visualizations for data-driven decisions.
                 </p>
               </div>
 
@@ -157,7 +157,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm font-body text-[#475569] leading-relaxed">
-                  Coordinating cross-functional teams, defining clear roadmaps, and keeping project milestones on track from initial planning to final delivery. Experienced in managing timelines, systematic documentation, and team communication to ensure impactful results on schedule.
+                  Coordinating cross-functional teams to drive end-to-end project delivery. From defining clear roadmaps and managing timelines to maintaining systematic documentation and seamless communication for impactful, on-schedule results.
                 </p>
               </div>
             </div>
@@ -254,9 +254,10 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
 
         {/* Education Section - Clean Borderless Stacked Typography */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.2 }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.4 }}
           className="mt-14 sm:mt-16 max-w-4xl mx-auto"
           id="profile-education-card"
         >
@@ -269,7 +270,14 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
 
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12">
             {EDUCATION_DATA.map((edu, idx) => (
-              <div key={idx} className="space-y-1">
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.3, delay: idx * 0.08 }}
+                className="space-y-1"
+              >
                 <h3 className="text-base sm:text-lg font-heading font-bold text-[#202124] leading-snug">
                   {edu.institution}
                 </h3>
@@ -285,7 +293,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
                     {edu.highlight}
                   </p>
                 )}
-              </div>
+              </motion.div>
             ))}
           </div>
         </motion.div>
