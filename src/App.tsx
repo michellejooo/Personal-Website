@@ -4,7 +4,6 @@ import { ProfileHero } from './components/ProfileHero';
 import { SkillsSection } from './components/SkillsSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ExperienceSection } from './components/ExperienceSection';
-import { MoreSection } from './components/MoreSection';
 import { Footer } from './components/Footer';
 import { NotFoundView } from './components/NotFoundView';
 
@@ -83,9 +82,6 @@ export default function App() {
 
         {/* Work & Leadership Experience */}
         <ExperienceSection />
-
-        {/* More: Things That Isn't On My Resume & Spotify Soundtrack */}
-        <MoreSection />
       </main>
 
       {/* Footer */}

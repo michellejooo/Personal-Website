@@ -7,7 +7,6 @@ export const NAV_ITEMS = [
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
-  { label: 'More', href: '#more' },
 ];
 
 export const Navbar: React.FC = () => {

@@ -15,6 +15,7 @@ import {
   FolderKanban,
   FileText,
 } from 'lucide-react';
+import { PromptKeyBox } from './PromptKeyBox';
 
 interface ProfileHeroProps {
   onOpenResume?: () => void;
@@ -292,6 +293,9 @@ export const ProfileHero: React.FC<ProfileHeroProps> = () => {
             ))}
           </div>
         </motion.div>
+
+        {/* Interactive Prompt Key Chat Box below Education */}
+        <PromptKeyBox />
       </div>
     </section>
   );
