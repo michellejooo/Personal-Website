@@ -11,9 +11,10 @@ import {
 type PromptKey =
   | 'intro'
   | 'funfacts'
+  | 'learning'
+  | 'tools'
   | 'whatsnext'
   | 'music'
-  | 'portfolio'
   | 'menu'
   | 'unknown';
 
@@ -51,24 +52,31 @@ const QUICK_KEYS: {
   },
   {
     num: '3',
-    label: '3. Whats next??',
+    label: '3. learning',
+    keyName: 'learning',
+    chipClass:
+      'bg-[#34A853]/10 text-[#137333] border-[#34A853]/25 hover:bg-[#34A853] hover:text-white',
+  },
+  {
+    num: '4',
+    label: '4. tools',
+    keyName: 'tools',
+    chipClass:
+      'bg-[#EA4335]/10 text-[#C5221F] border-[#EA4335]/25 hover:bg-[#EA4335] hover:text-white',
+  },
+  {
+    num: '5',
+    label: "5. what's next?",
     keyName: 'whatsnext',
     chipClass:
       'bg-[#4285F4]/10 text-[#1967D2] border-[#4285F4]/25 hover:bg-[#4285F4] hover:text-white',
   },
   {
-    num: '4',
-    label: '4. music',
+    num: '6',
+    label: '6. music',
     keyName: 'music',
     chipClass:
       'bg-[#34A853]/10 text-[#137333] border-[#34A853]/25 hover:bg-[#34A853] hover:text-white',
-  },
-  {
-    num: '5',
-    label: '5. portfolio',
-    keyName: 'portfolio',
-    chipClass:
-      'bg-[#EA4335]/10 text-[#C5221F] border-[#EA4335]/25 hover:bg-[#EA4335] hover:text-white',
   },
 ];
 
@@ -78,6 +86,33 @@ const FUN_FACTS_LINES = [
   '-i do cover songs with keyboards!! Here’s my cover account (soon!!)',
   '-looOOvee americano that much w/ zero sugar',
   '-mostly morning person',
+];
+
+const LEARNING_ITEMS = [
+  'SQL & Database Management',
+  'ETL/ELT Pipelines',
+  'Data Warehouse & Data Modeling',
+  'Python for Data Engineering',
+  'Frontend & Backend Development',
+  'Laravel & PHP',
+  'JavaScript & jQuery',
+  'API & Database Integration',
+  'Project Planning & Monitoring',
+  'Task & Team Coordination',
+  'Agile & Scrum',
+  'Risk Management',
+  'etc.',
+];
+
+const TOOLS_ITEMS = [
+  'Python, C/C++, PHP, JavaScript',
+  'Pandas, NumPy, Matplotlib, Seaborn',
+  'MySQL, SQLite',
+  'Laravel, Bootstrap, jQuery',
+  'VS Code, Git, GitHub, Postman',
+  'Cisco Packet Tracer, Mininet, Wireshark',
+  'Trello, Notion, Microsoft Excel',
+  'etc.',
 ];
 
 const resolvePromptKey = (input: string): PromptKey => {
@@ -95,20 +130,35 @@ const resolvePromptKey = (input: string): PromptKey => {
   }
   if (
     normalized === '3' ||
+    normalized === 'learning' ||
+    normalized === 'currently learning' ||
+    normalized === '3. learning'
+  ) {
+    return 'learning';
+  }
+  if (
+    normalized === '4' ||
+    normalized === 'tools' ||
+    normalized === 'tools & technologies' ||
+    normalized === '4. tools'
+  ) {
+    return 'tools';
+  }
+  if (
+    normalized === '5' ||
     normalized === 'whats next' ||
+    normalized === 'whats next?' ||
     normalized === 'whats next??' ||
     normalized === "what's next" ||
+    normalized === "what's next?" ||
     normalized === "what's next??" ||
-    normalized === '3. whats next??' ||
+    normalized === "5. what's next?" ||
     normalized === 'next'
   ) {
     return 'whatsnext';
   }
-  if (normalized === '4' || normalized === 'music' || normalized === '4. music') {
+  if (normalized === '6' || normalized === 'music' || normalized === '6. music') {
     return 'music';
-  }
-  if (normalized === '5' || normalized === 'portfolio' || normalized === '5. portfolio') {
-    return 'portfolio';
   }
   if (normalized === 'menu' || normalized === 'help' || normalized === 'key') {
     return 'menu';
@@ -174,7 +224,7 @@ export const PromptKeyBox: React.FC = () => {
           </h2>
         </div>
         <p className="mt-3 text-xs sm:text-sm font-body text-[#475569] leading-relaxed">
-          A quick chat-style prompt to get to know me beyond my CV — type a key (<span className="font-metadata font-semibold text-[#202124]">1–5</span>) or click a topic below to explore my intro, fun facts, what&apos;s next, Spotify jam, and portfolio updates.
+          A quick chat-style prompt to explore my portfolio beyond my CV — type a key (<span className="font-metadata font-semibold text-[#202124]">1–6</span>) or click a topic below to check my intro, fun facts, what I&apos;m learning, tools, what&apos;s next, and Spotify jam.
         </p>
       </div>
 
@@ -189,7 +239,7 @@ export const PromptKeyBox: React.FC = () => {
         <div
           ref={chatScrollRef}
           className={`overflow-y-auto p-3.5 sm:p-5 space-y-3 bg-slate-50/45 transition-[height] duration-300 ease-out ${
-            hasMusicMessage ? 'h-[400px] sm:h-[440px]' : 'h-[235px] sm:h-[260px]'
+            hasMusicMessage ? 'h-[400px] sm:h-[440px]' : 'h-[255px] sm:h-[285px]'
           }`}
         >
           <AnimatePresence initial={false}>
@@ -226,10 +276,10 @@ export const PromptKeyBox: React.FC = () => {
                     {msg.type === 'menu' && (
                       <div className="space-y-1.5">
                         <p className="text-xs sm:text-[13px] font-heading font-bold text-[#202124]">
-                          Type key for show menu prompt!!
+                          Type key to explore my portfolio!!
                         </p>
                         <div className="text-xs font-metadata text-[#334155] space-y-0.5">
-                          <p className="font-semibold text-[#5F6368]">Key :</p>
+                          <p className="font-bold text-[#202124]">Available Keys:</p>
                           {QUICK_KEYS.map((item) => (
                             <button
                               key={item.num}
@@ -268,13 +318,39 @@ export const PromptKeyBox: React.FC = () => {
                       </div>
                     )}
 
+                    {msg.type === 'learning' && (
+                      <div className="space-y-1.5">
+                        <p className="text-xs sm:text-[13px] font-heading font-bold text-[#137333]">
+                          currently learning
+                        </p>
+                        <ul className="list-disc pl-5 space-y-0.5 text-xs sm:text-[13px] font-body text-[#202124] leading-relaxed">
+                          {LEARNING_ITEMS.map((item, i) => (
+                            <li key={i}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {msg.type === 'tools' && (
+                      <div className="space-y-1.5">
+                        <p className="text-xs sm:text-[13px] font-heading font-bold text-[#C5221F]">
+                          tools &amp; technologies
+                        </p>
+                        <ul className="list-disc pl-5 space-y-0.5 text-xs sm:text-[13px] font-body text-[#202124] leading-relaxed">
+                          {TOOLS_ITEMS.map((item, i) => (
+                            <li key={i}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
                     {msg.type === 'whatsnext' && (
                       <div className="space-y-1">
                         <span className="inline-block text-[10px] font-metadata font-semibold uppercase tracking-wider text-[#4285F4]">
-                          3. Whats next??
+                          5. what&apos;s next?
                         </span>
                         <p className="text-xs sm:text-[13px] font-body text-[#202124] leading-relaxed">
-                          Focusing on building real-world data engineering pipelines, leading lab projects cleanly, exploring more AI &amp; analytics tools, and maybe finally launching that keyboard cover account soon!!
+                          Focusing on building my career in the tech industry, particularly in Data Engineering, Web Development, and Project Management, while gaining more hands-on experience through meaningful projects and new challenges. Beyond technology, I also want to grow as a keyboardist, create music, share more keyboard covers, and hopefully launch my own music account. My goal is to become both an engineer and a musician, combining technical skills with creativity while continuing to explore new things, meet new people, step outside my comfort zone, and collect more meaningful experiences along the way!
                         </p>
                       </div>
                     )}
@@ -331,22 +407,11 @@ export const PromptKeyBox: React.FC = () => {
                       </div>
                     )}
 
-                    {msg.type === 'portfolio' && (
-                      <div className="space-y-1">
-                        <span className="inline-block text-[10px] font-metadata font-semibold uppercase tracking-wider text-[#EA4335]">
-                          5. portfolio
-                        </span>
-                        <p className="text-xs sm:text-[13px] font-metadata font-semibold text-[#202124]">
-                          Will drop them soon!!
-                        </p>
-                      </div>
-                    )}
-
                     {msg.type === 'unknown' && (
                       <div className="space-y-1.5">
                         <p className="text-xs font-body text-[#5F6368]">
                           Key not found. Type{' '}
-                          <span className="font-metadata font-semibold text-[#202124]">1–5</span> or
+                          <span className="font-metadata font-semibold text-[#202124]">1–6</span> or
                           pick a key below:
                         </p>
                         <div className="text-[11px] font-metadata text-[#334155] space-y-0.5">
@@ -402,7 +467,7 @@ export const PromptKeyBox: React.FC = () => {
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder="Type key (1-5 or intro, funfacts, whats next, music, portfolio)..."
+              placeholder="Type key (1-6 or intro, funfacts, learning, tools, what's next?, music)..."
               aria-label="Prompt key input"
               id="more-prompt-input"
               className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/90 focus:border-[#4285F4] focus:bg-white focus:outline-none text-xs font-metadata text-[#202124] placeholder:text-[#94A3B8] transition-colors"
